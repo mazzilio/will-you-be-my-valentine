@@ -126,103 +126,130 @@ export default function HelloPage() {
           Hello! Let's Create Your Valentine
         </h1>
 
-        <p className="text-2xl md:text-3xl text-gray-700" style={{ fontFamily: 'Caveat, cursive' }}>
-          Want to add your own special photos?
-        </p>
-
-        {/* Upload Section with scrapbook styling */}
-        <div 
-          className="bg-amber-50 rounded-lg p-8 shadow-2xl border-4 border-white relative"
-          style={{
-            backgroundImage: 'repeating-linear-gradient(0deg, transparent, transparent 30px, rgba(200,200,200,0.1) 30px, rgba(200,200,200,0.1) 31px)'
-          }}
-        >
-          {/* Washi tape decoration */}
-          <div className="absolute -top-3 left-10 w-20 h-6 bg-pink-200 opacity-60 transform -rotate-12" />
-          <div className="absolute -top-3 right-10 w-20 h-6 bg-blue-200 opacity-60 transform rotate-12" />
-
-          <input
-            ref={fileInputRef}
-            type="file"
-            accept="image/*"
-            multiple
-            onChange={handleImageUpload}
-            className="hidden"
-          />
-          
-          <div
-            onClick={() => fileInputRef.current?.click()}
-            className="cursor-pointer hover:scale-105 transition-transform"
-          >
-            <img
-              src="https://via.placeholder.com/300x120/FFB6C1/ffffff?text=Upload+Your+Photos+%F0%9F%93%B7"
-              alt="Upload"
-              className="w-full max-w-md mx-auto rounded-lg shadow-lg border-4 border-white"
-              draggable={false}
-            />
+        {/* Upload Section - Alert Style */}
+        <div className="w-full max-w-2xl mx-auto bg-[#f5f0e8] border-4 border-[#a8a8a8] rounded-sm shadow-2xl p-6 md:p-8">
+          {/* Alert Header */}
+          <div className="text-center mb-6">
+            <h2 className="text-3xl md:text-4xl font-mono tracking-widest text-[#ffc0cb] mb-4">
+              Upload Photos
+            </h2>
           </div>
 
-          {uploadedImages.length > 0 && (
-            <div className="mt-6">
-              <p className="text-green-600 font-bold mb-4 text-xl" style={{ fontFamily: 'Caveat, cursive' }}>
-                {uploadedImages.length} photo{uploadedImages.length !== 1 ? 's' : ''} uploaded!
-              </p>
-              <div className="flex flex-wrap gap-3 justify-center">
-                {uploadedImages.map((img, idx) => (
-                  <div 
-                    key={idx} 
-                    className="relative bg-white p-2 shadow-lg transform hover:scale-110 transition-transform"
-                    style={{ 
-                      transform: `rotate(${(idx % 2 === 0 ? -3 : 3)}deg)`,
-                      paddingBottom: '30px'
-                    }}
-                  >
-                    <button
-                      onClick={() => handleRemoveImage(idx)}
-                      aria-label={`Remove photo ${idx + 1}`}
-                      className="absolute -top-2 -right-2 w-7 h-7 md:w-8 md:h-8 bg-pink-300 text-white rounded-full flex items-center justify-center shadow-md hover:bg-pink-400 transition"
-                      style={{ fontFamily: 'Caveat, cursive' }}
-                    >
-                      ✕
-                    </button>
-
-                    <img 
-                      src={img} 
-                      alt={`Upload ${idx + 1}`} 
-                      className="w-20 h-20 object-cover rounded-sm" 
-                    />
-                  </div>
-                ))}
-              </div>
+          {/* Inner Content Box */}
+          <div className="bg-white border-2 border-[#a8a8a8] rounded-sm p-6 md:p-8">
+            {/* Camera Icon */}
+            <div className="flex justify-center mb-6">
+              <svg 
+                width="100" 
+                height="80" 
+                viewBox="0 0 100 80" 
+                className="cursor-pointer hover:scale-110 transition-transform"
+                onClick={() => fileInputRef.current?.click()}
+              >
+                <rect 
+                  x="10" 
+                  y="20" 
+                  width="80" 
+                  height="50" 
+                  rx="6" 
+                  fill="#ffc0cb" 
+                  stroke="#ffb0c0" 
+                  strokeWidth="2"
+                />
+                <rect 
+                  x="35" 
+                  y="10" 
+                  width="30" 
+                  height="15" 
+                  rx="4" 
+                  fill="#ffc0cb" 
+                  stroke="#ffb0c0" 
+                  strokeWidth="2"
+                />
+                <circle 
+                  cx="50" 
+                  cy="45" 
+                  r="15" 
+                  fill="white" 
+                  stroke="#ffb0c0" 
+                  strokeWidth="2"
+                />
+                <circle 
+                  cx="50" 
+                  cy="45" 
+                  r="10" 
+                  fill="#ffb0c0"
+                />
+                <circle 
+                  cx="75" 
+                  cy="30" 
+                  r="4" 
+                  fill="white"
+                />
+              </svg>
             </div>
-          )}
-        </div>
 
-        {/* Action Buttons as circular images */}
-        <div className="flex flex-col md:flex-row gap-6 justify-center items-center">
-          <div
-            onClick={() => (uploadedImages.length > 0 || hasDefaults) && handleContinue()}
-            aria-disabled={!(uploadedImages.length > 0 || hasDefaults)}
-            className={`cursor-pointer hover:scale-110 transition-transform ${!(uploadedImages.length > 0 || hasDefaults) ? 'opacity-50 cursor-not-allowed' : ''}`}
-          >
-            <img
-              src="https://via.placeholder.com/180x180/FF69B4/ffffff?text=Continue+%E2%9E%A1%EF%B8%8F"
-              alt="Continue"
-              className="w-36 h-36 md:w-44 md:h-44 rounded-full shadow-2xl border-4 border-white"
-              draggable={false}
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="image/*"
+              multiple
+              onChange={handleImageUpload}
+              className="hidden"
             />
-          </div>
 
-          <div
-            onClick={handleUseDefaults}
-            className="cursor-pointer hover:scale-110 transition-transform"
-          >
-            <img
-              src="https://via.placeholder.com/180x180/87CEEB/ffffff?text=Use+Defaults+%E2%9C%A8"
-              alt="Use defaults"
-              className="w-36 h-36 md:w-44 md:h-44 rounded-full shadow-2xl border-4 border-white"
-              draggable={false}
-            />
+            {/* Upload Message */}
+            <p className="text-center text-xl md:text-2xl font-mono tracking-wide text-[#b8b8b8] mb-6">
+              add your special photos?
+            </p>
+
+            {uploadedImages.length > 0 && (
+              <div className="mb-6">
+                <p className="text-center text-lg font-mono text-[#ffc0cb] mb-4">
+                  {uploadedImages.length} photo{uploadedImages.length !== 1 ? 's' : ''} uploaded!
+                </p>
+                <div className="flex flex-wrap gap-3 justify-center">
+                  {uploadedImages.map((img, idx) => (
+                    <div 
+                      key={idx} 
+                      className="relative bg-white p-2 shadow-lg border-2 border-[#d8d8d8]"
+                    >
+                      <button
+                        onClick={() => handleRemoveImage(idx)}
+                        aria-label={`Remove photo ${idx + 1}`}
+                        className="absolute -top-2 -right-2 w-6 h-6 bg-[#ffc0cb] text-white rounded-sm flex items-center justify-center text-xs font-mono hover:bg-[#ffb0bb] transition"
+                      >
+                        X
+                      </button>
+
+                      <img 
+                        src={img} 
+                        alt={`Upload ${idx + 1}`} 
+                        className="w-20 h-20 object-cover" 
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Action Buttons */}
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <button
+                onClick={() => (uploadedImages.length > 0 || hasDefaults) && handleContinue()}
+                disabled={!(uploadedImages.length > 0 || hasDefaults)}
+                className="px-8 py-4 bg-[#ffc0cb] text-[#b8b8b8] text-xl font-mono tracking-widest hover:bg-[#ffb0bb] transition-all duration-200 border-2 border-[#ffb0c0] rounded-sm shadow-md hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                CONTINUE
+              </button>
+
+              <button
+                onClick={handleUseDefaults}
+                className="px-8 py-4 bg-[#f5f0e8] text-[#b8b8b8] text-xl font-mono tracking-widest hover:bg-[#ebe6de] transition-all duration-200 border-2 border-[#d8d8d8] rounded-sm shadow-md hover:shadow-lg"
+              >
+                USE DEFAULTS
+              </button>
+            </div>
           </div>
         </div>
 
