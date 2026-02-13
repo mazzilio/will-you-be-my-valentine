@@ -740,7 +740,7 @@ export default function ValentinePage() {
                 </div>
 
                 {/* Question Text */}
-                <p className="text-center text-sm font-mono tracking-wide text-[#b8b8b8] mb-3">
+                <p className="text-center text-sm font-mono tracking-wide text-[#b8b8b8]">
                   will you be my valentine?
                 </p>
 
