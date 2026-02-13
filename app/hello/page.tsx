@@ -184,23 +184,6 @@ export default function HelloPage() {
       />
 
       <div className="max-w-3xl w-full text-center space-y-8 relative z-10">
-        {/* Waving Cat with Polaroid Frame */}
-        <div className="flex justify-center mb-8">
-          <div 
-            className="bg-white p-3 shadow-2xl transform hover:rotate-2 transition-transform"
-            style={{ paddingBottom: '40px' }}
-          >
-            <img
-              src="https://media.giphy.com/media/ICOgUNjpvO0PC/giphy.gif"
-              alt="Waving cat"
-              className="w-48 h-48 object-contain"
-            />
-            <p className="text-center text-sm text-gray-400 mt-2" style={{ fontFamily: 'Caveat, cursive' }}>
-              Wave hello!
-            </p>
-          </div>
-        </div>
-
         {/* Title with handwritten style */}
         <h1 
           className="text-5xl md:text-6xl font-bold text-rose-600 transform -rotate-1"
