@@ -554,36 +554,51 @@ export default function ValentinePage() {
             </p>
           )}
 
-          <div className="flex flex-col md:flex-row gap-4 md:gap-6 items-center justify-center w-full">
-            <button
-              ref={yesButtonRef}
+          <div className="flex flex-col md:flex-row gap-6 md:gap-8 items-center justify-center w-full">
+            <div
+              ref={yesButtonRef as any}
               onClick={handleYesClick}
               style={{ transform: `scale(${yesScale})` }}
-              className="scrapbook-button px-8 md:px-12 py-3 md:py-4 bg-red-400 hover:bg-red-500 text-white font-bold text-xl md:text-2xl rounded-lg shadow-lg hover:shadow-2xl transition-all duration-200 cursor-pointer hover:scale-105 z-10 border-2 border-red-600"
+              className="cursor-pointer hover:scale-110 transition-all duration-200 z-10"
             >
-              Yes
-            </button>
+              <img
+                src="https://via.placeholder.com/200x200/FF69B4/ffffff?text=YES+%F0%9F%92%95"
+                alt="Yes"
+                className="w-32 md:w-40 h-32 md:h-40 object-cover rounded-full shadow-2xl border-4 border-white transform hover:rotate-3"
+                draggable={false}
+              />
+            </div>
 
             {isMobile ? (
-              <button
-                ref={noButtonRef}
+              <div
+                ref={noButtonRef as any}
                 onClick={handleNoClick}
-                className="scrapbook-button px-6 md:px-10 py-2 md:py-3 bg-blue-400 hover:bg-blue-500 text-white font-bold text-lg md:text-xl rounded-lg shadow-lg hover:shadow-xl transition-all duration-150 cursor-pointer border-2 border-blue-600"
+                className="cursor-pointer hover:scale-110 transition-all duration-150"
               >
-                No
-              </button>
+                <img
+                  src="https://via.placeholder.com/200x200/87CEEB/ffffff?text=NO+%F0%9F%98%9E"
+                  alt="No"
+                  className="w-24 md:w-32 h-24 md:h-32 object-cover rounded-full shadow-lg border-4 border-white"
+                  draggable={false}
+                />
+              </div>
             ) : (
-              <button
-                ref={noButtonRef}
+              <div
+                ref={noButtonRef as any}
                 onClick={handleNoClick}
                 style={{
                   position: 'relative',
                   transform: `translate(${noButtonX}px, ${noButtonY}px)`,
                 }}
-                className="scrapbook-button px-6 md:px-10 py-2 md:py-3 bg-blue-400 hover:bg-blue-500 text-white font-bold text-lg md:text-xl rounded-lg shadow-lg hover:shadow-xl transition-all duration-150 cursor-pointer border-2 border-blue-600"
+                className="cursor-pointer hover:scale-110 transition-all duration-150"
               >
-                No
-              </button>
+                <img
+                  src="https://via.placeholder.com/200x200/87CEEB/ffffff?text=NO+%F0%9F%98%9E"
+                  alt="No"
+                  className="w-24 md:w-32 h-24 md:h-32 object-cover rounded-full shadow-lg border-4 border-white transform hover:-rotate-3"
+                  draggable={false}
+                />
+              </div>
             )}
           </div>
 
@@ -595,42 +610,44 @@ export default function ValentinePage() {
         </div>
       </div>
 
-      {/* Desktop Sticker Panel */}
-      <div className="hidden md:flex flex-col gap-3 p-4 bg-white/90 backdrop-blur rounded-lg shadow-lg min-w-[120px] max-h-[500px] overflow-y-auto absolute right-4 top-1/2 -translate-y-1/2 z-20">
-        <p className="text-sm font-bold text-gray-700 text-center">Stickers</p>
-        <div className="border-t border-gray-300 pt-2" />
-        {placeholderStickers.map((stickerOption) => (
+      {/* Desktop Sticker Panel - Scrapbook Style */}
+      <div className="hidden md:flex flex-col gap-3 p-4 bg-amber-50 rounded-lg shadow-2xl min-w-[140px] max-h-[500px] overflow-y-auto absolute right-4 top-1/2 -translate-y-1/2 z-20 border-4 border-white" style={{ fontFamily: 'Caveat, cursive', backgroundImage: 'repeating-linear-gradient(0deg, transparent, transparent 30px, rgba(200,200,200,0.1) 30px, rgba(200,200,200,0.1) 31px)' }}>
+        <p className="text-lg font-bold text-rose-600 text-center transform -rotate-1">Stickers!</p>
+        <div className="border-t-2 border-dashed border-rose-300 pt-2" />
+        {placeholderStickers.map((stickerOption, index) => (
           <div
             key={stickerOption.id}
             onMouseDown={(e) => handleStickerMouseDown(e, stickerOption.src)}
-            className="cursor-grab hover:scale-110 transition-transform active:cursor-grabbing"
+            className="cursor-grab hover:scale-110 transition-transform active:cursor-grabbing relative"
+            style={{ transform: `rotate(${(index % 2 === 0 ? -2 : 2)}deg)` }}
             title="Drag to paper"
           >
             <img
               src={stickerOption.src}
               alt="Sticker"
-              className="w-full h-20 object-cover rounded-lg border-2 border-pink-300 hover:border-pink-500"
+              className="w-full h-20 object-cover rounded-sm shadow-md border-2 border-white"
               draggable={false}
             />
           </div>
         ))}
       </div>
 
-      {/* Mobile Sticker Drawer */}
+      {/* Mobile Sticker Drawer - Scrapbook Style */}
       {isMobile && (
-        <div className="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur rounded-t-2xl shadow-2xl p-3 border-t-4 border-pink-400 max-h-40 overflow-y-auto z-20">
+        <div className="fixed bottom-0 left-0 right-0 bg-amber-50 backdrop-blur rounded-t-3xl shadow-2xl p-3 border-t-4 border-white max-h-40 overflow-y-auto z-20" style={{ backgroundImage: 'repeating-linear-gradient(0deg, transparent, transparent 30px, rgba(200,200,200,0.1) 30px, rgba(200,200,200,0.1) 31px)' }}>
           <div className="flex gap-2 overflow-x-auto pb-2">
-            <p className="text-xs font-bold text-gray-700 whitespace-nowrap flex items-center">Tap sticker</p>
-            {placeholderStickers.map((stickerOption) => (
+            <p className="text-sm font-bold text-rose-600 whitespace-nowrap flex items-center" style={{ fontFamily: 'Caveat, cursive' }}>Tap sticker!</p>
+            {placeholderStickers.map((stickerOption, index) => (
               <div
                 key={stickerOption.id}
                 onMouseDown={(e) => handleStickerMouseDown(e, stickerOption.src)}
                 className="cursor-grab hover:scale-110 transition-transform active:cursor-grabbing flex-shrink-0"
+                style={{ transform: `rotate(${(index % 2 === 0 ? -3 : 3)}deg)` }}
               >
                 <img
                   src={stickerOption.src}
                   alt="Sticker"
-                  className="w-16 h-16 object-cover rounded-lg border-2 border-pink-300"
+                  className="w-16 h-16 object-cover rounded-sm border-2 border-white shadow-md"
                   draggable={false}
                 />
               </div>
