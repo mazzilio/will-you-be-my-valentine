@@ -795,11 +795,6 @@ export default function ValentinePage() {
             </div>
           </div>
         )}
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
 
         {/* Scrapbook Paper */}
         {/* Outer corkboard background */}
