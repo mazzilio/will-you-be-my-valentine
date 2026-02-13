@@ -2,12 +2,22 @@
 
 import { useState, useEffect, useRef } from 'react'
 
-const scrapbookImages = [
-  { src: 'https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=300&h=300&fit=crop', rotation: -8, scale: 0.8, wiggle: true },
-  { src: 'https://images.unsplash.com/photo-1516062423079-7ca13cdc7f5a?w=300&h=300&fit=crop', rotation: 5, scale: 0.7, wiggle: false },
-  { src: 'https://images.unsplash.com/photo-1518764222651-44a8bd0df309?w=300&h=300&fit=crop', rotation: -12, scale: 0.75, wiggle: true },
-  { src: 'https://images.unsplash.com/photo-1523889052226-36bda360fada?w=300&h=300&fit=crop', rotation: 8, scale: 0.65, wiggle: false },
-  { src: 'https://images.unsplash.com/photo-1508748593623-7fc7a38a0c45?w=300&h=300&fit=crop', rotation: -5, scale: 0.8, wiggle: true },
+interface ScrapbookImage {
+  id: string
+  src: string
+  x: number
+  y: number
+  rotation: number
+  scale: number
+  color: string
+}
+
+const initialImages: ScrapbookImage[] = [
+  { id: '1', src: 'https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=300&h=300&fit=crop', x: 20, y: 30, rotation: -8, scale: 0.8, color: 'bg-rose-100' },
+  { id: '2', src: 'https://images.unsplash.com/photo-1516062423079-7ca13cdc7f5a?w=300&h=300&fit=crop', x: 200, y: 50, rotation: 5, scale: 0.7, color: 'bg-green-100' },
+  { id: '3', src: 'https://images.unsplash.com/photo-1518764222651-44a8bd0df309?w=300&h=300&fit=crop', x: 100, y: 180, rotation: -12, scale: 0.75, color: 'bg-blue-100' },
+  { id: '4', src: 'https://images.unsplash.com/photo-1523889052226-36bda360fada?w=300&h=300&fit=crop', x: 250, y: 150, rotation: 8, scale: 0.65, color: 'bg-amber-100' },
+  { id: '5', src: 'https://images.unsplash.com/photo-1508748593623-7fc7a38a0c45?w=300&h=300&fit=crop', x: 80, y: 280, rotation: -5, scale: 0.8, color: 'bg-pink-100' },
 ]
 
 const playfulTexts = ['are you sure?', '>:(', 'no u', 'come on... 💕', 'pretty please?']
@@ -58,9 +68,9 @@ const FloatingHearts = ({ hearts }: { hearts: Heart[] }) => {
 }
 
 export default function Page() {
-  const [currentImageIndex, setCurrentImageIndex] = useState(0)
-  const [mouseX, setMouseX] = useState(0)
-  const [mouseY, setMouseY] = useState(0)
+  const [images, setImages] = useState<ScrapbookImage[]>(initialImages)
+  const [draggedImageId, setDraggedImageId] = useState<string | null>(null)
+  const [dragOffset, setDragOffset] = useState({ x: 0, y: 0 })
   const [noButtonX, setNoButtonX] = useState(0)
   const [noButtonY, setNoButtonY] = useState(0)
   const [yesScale, setYesScale] = useState(1)
@@ -75,14 +85,7 @@ export default function Page() {
   const containerRef = useRef<HTMLDivElement>(null)
   const yesButtonRef = useRef<HTMLButtonElement>(null)
   const heartIdRef = useRef(0)
-
-  // Image rotation effect
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentImageIndex((prev) => (prev + 1) % valentineImages.length)
-    }, 3000)
-    return () => clearInterval(interval)
-  }, [])
+  const imagesContainerRef = useRef<HTMLDivElement>(null)
 
   // Detect mobile
   useEffect(() => {
@@ -92,6 +95,39 @@ export default function Page() {
     window.addEventListener('resize', handleResize)
     return () => window.removeEventListener('resize', handleResize)
   }, [])
+
+  // Handle image dragging
+  const handleImageMouseDown = (e: React.MouseEvent, imageId: string) => {
+    if (answered) return
+    setDraggedImageId(imageId)
+    const image = images.find(img => img.id === imageId)
+    if (image && imagesContainerRef.current) {
+      const container = imagesContainerRef.current.getBoundingClientRect()
+      setDragOffset({
+        x: e.clientX - container.left - image.x,
+        y: e.clientY - container.top - image.y,
+      })
+    }
+  }
+
+  const handleMouseMove = (e: React.MouseEvent) => {
+    if (draggedImageId && imagesContainerRef.current && !answered) {
+      const container = imagesContainerRef.current.getBoundingClientRect()
+      setImages(images.map(img =>
+        img.id === draggedImageId
+          ? {
+              ...img,
+              x: Math.max(0, Math.min(e.clientX - container.left - dragOffset.x, container.width - 120)),
+              y: Math.max(0, Math.min(e.clientY - container.top - dragOffset.y, container.height - 120)),
+            }
+          : img
+      ))
+    }
+  }
+
+  const handleMouseUp = () => {
+    setDraggedImageId(null)
+  }
 
   // Heart animation loop
   useEffect(() => {
@@ -125,14 +161,11 @@ export default function Page() {
     setHearts((prev) => [...prev, newHeart])
   }
 
-  // Mouse move tracking for desktop
+  // Mouse move tracking for desktop (hearts and button interactions)
   useEffect(() => {
     if (isMobile) return
 
     const handleMouseMove = (e: MouseEvent) => {
-      setMouseX(e.clientX)
-      setMouseY(e.clientY)
-
       const now = Date.now()
       if (now - lastHeartTime > 30) {
         createHeart(e.clientX, e.clientY)
@@ -178,7 +211,7 @@ export default function Page() {
 
     window.addEventListener('mousemove', handleMouseMove)
     return () => window.removeEventListener('mousemove', handleMouseMove)
-  }, [isMobile])
+  }, [isMobile, lastHeartTime])
 
   const handleNoClick = () => {
     if (isMobile) {
@@ -235,13 +268,18 @@ export default function Page() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-amber-50 via-rose-50 to-pink-100 flex flex-col items-center justify-center p-4 md:p-8 relative overflow-hidden">
+    <div
+      className="min-h-screen bg-gradient-to-br from-green-50 via-amber-50 to-rose-50 flex flex-col items-center justify-center p-4 md:p-8 relative overflow-hidden"
+      onMouseMove={handleMouseMove}
+      onMouseUp={handleMouseUp}
+      onMouseLeave={handleMouseUp}
+    >
       <FloatingHearts hearts={hearts} />
       
       {/* Decorative scrapbook elements */}
-      <div className="absolute top-10 left-8 opacity-30 text-rose-200 text-6xl">✿</div>
-      <div className="absolute bottom-20 right-12 opacity-25 text-rose-300 text-5xl">♥</div>
-      <div className="absolute top-1/3 right-10 opacity-20 text-pink-300 text-4xl">✧</div>
+      <div className="absolute top-10 left-8 opacity-20 text-green-400 text-6xl">✿</div>
+      <div className="absolute bottom-20 right-12 opacity-20 text-red-300 text-5xl">🍓</div>
+      <div className="absolute top-1/3 right-10 opacity-15 text-green-300 text-4xl">🌿</div>
       
       <style>{`
         @keyframes float {
@@ -285,42 +323,51 @@ export default function Page() {
         ref={containerRef}
         className="flex flex-col items-center justify-center gap-8 md:gap-12 max-w-2xl w-full"
       >
-        {/* Scrapbook Image Grid */}
-        <div className="relative w-full max-w-2xl h-80 md:h-96 mb-8">
-          {scrapbookImages.map((image, index) => (
+        {/* Scrapbook Image Grid - Draggable */}
+        <div
+          ref={imagesContainerRef}
+          className="relative w-full max-w-4xl h-96 md:h-[32rem] mb-12 bg-gradient-to-br from-green-100 to-amber-100 rounded-2xl p-6 border-4 border-dashed border-green-300 cursor-grab active:cursor-grabbing"
+        >
+          {images.map((image) => (
             <div
-              key={index}
+              key={image.id}
+              onMouseDown={(e) => handleImageMouseDown(e, image.id)}
               style={{
-                transform: `rotate(${image.rotation}deg) scale(${image.scale})`,
+                transform: `translate(${image.x}px, ${image.y}px) rotate(${image.rotation}deg) scale(${image.scale})`,
                 position: 'absolute',
-                top: `${20 + (index % 3) * 25}%`,
-                left: `${15 + (index % 4) * 22}%`,
+                cursor: draggedImageId === image.id ? 'grabbing' : 'grab',
               }}
-              className={`scrapbook-image h-40 md:h-48 w-40 md:w-48 overflow-hidden rounded-lg ${image.wiggle ? 'animate-wiggle' : ''}`}
+              className={`scrapbook-image h-40 md:h-48 w-40 md:w-48 overflow-hidden rounded-xl ${image.color} border-4 border-white shadow-lg hover:shadow-xl transition-shadow select-none`}
             >
               <img
                 src={image.src}
-                alt={`Valentine memory ${index + 1}`}
+                alt={`Memory ${image.id}`}
                 className="w-full h-full object-cover"
+                draggable={false}
               />
             </div>
           ))}
+
+          {/* Masking tape decorations */}
+          <div className="absolute top-2 left-10 w-20 h-4 bg-yellow-200 opacity-40 transform -rotate-12 pointer-events-none" />
+          <div className="absolute top-16 right-8 w-24 h-4 bg-pink-200 opacity-40 transform rotate-6 pointer-events-none" />
+          <div className="absolute bottom-4 left-1/3 w-20 h-4 bg-blue-200 opacity-40 transform -rotate-3 pointer-events-none" />
         </div>
 
-        {/* Main Question */}
-        <div className="text-center space-y-6 md:space-y-8">
-          <h1 className="text-4xl md:text-6xl font-bold text-rose-600 animate-float" style={{ textShadow: '2px 2px 0px rgba(0,0,0,0.1)' }}>
+        {/* Main Question - Below Images */}
+        <div className="text-center space-y-4 md:space-y-6 w-full max-w-2xl">
+          <h1 className="text-4xl md:text-5xl font-bold text-red-600 animate-float" style={{ textShadow: '2px 2px 0px rgba(0,0,0,0.08)' }}>
             Will you be my Valentine?
           </h1>
 
           {/* Playful Text */}
           {playfulText && (
-            <p className="text-xl md:text-2xl text-rose-500 font-semibold animate-heartbeat h-8">
+            <p className="text-lg md:text-xl text-rose-500 font-semibold animate-heartbeat h-6">
               {playfulText}
             </p>
           )}
           {!playfulText && isMobile && noClickCount > 0 && (
-            <p className="text-xl md:text-2xl text-rose-500 font-semibold h-8">
+            <p className="text-lg md:text-xl text-rose-500 font-semibold h-6">
               Come on, you know you want to... 💕
             </p>
           )}
@@ -333,7 +380,7 @@ export default function Page() {
             ref={yesButtonRef}
             onClick={handleYesClick}
             style={{ transform: `scale(${yesScale})` }}
-            className="px-8 md:px-12 py-3 md:py-4 bg-gradient-to-r from-rose-300 to-pink-300 hover:from-rose-400 hover:to-pink-400 text-rose-900 font-bold text-lg md:text-2xl rounded-full shadow-lg hover:shadow-2xl transition-all duration-200 cursor-pointer hover:scale-105 z-10 border-2 border-rose-400"
+            className="px-8 md:px-12 py-3 md:py-4 bg-gradient-to-r from-red-400 to-pink-400 hover:from-red-500 hover:to-pink-500 text-white font-bold text-lg md:text-2xl rounded-full shadow-lg hover:shadow-2xl transition-all duration-200 cursor-pointer hover:scale-105 z-10 border-3 border-red-500"
           >
             Yes 💕
           </button>
@@ -343,7 +390,7 @@ export default function Page() {
             <button
               ref={noButtonRef}
               onClick={handleNoClick}
-              className="px-6 md:px-10 py-2 md:py-3 bg-neutral-400 hover:bg-neutral-500 text-white font-bold text-lg md:text-xl rounded-full shadow-lg hover:shadow-xl transition-all duration-150 cursor-pointer border-2 border-neutral-500"
+              className="px-6 md:px-10 py-2 md:py-3 bg-blue-400 hover:bg-blue-500 text-white font-bold text-lg md:text-xl rounded-full shadow-lg hover:shadow-xl transition-all duration-150 cursor-pointer border-3 border-blue-500"
             >
               No
             </button>
@@ -354,7 +401,7 @@ export default function Page() {
               style={{
                 transform: `translate(${noButtonX}px, ${noButtonY}px)`,
               }}
-              className="fixed px-6 md:px-10 py-2 md:py-3 bg-neutral-400 hover:bg-neutral-500 text-white font-bold text-lg md:text-xl rounded-full shadow-lg hover:shadow-xl transition-all duration-150 cursor-pointer border-2 border-neutral-500"
+              className="fixed px-6 md:px-10 py-2 md:py-3 bg-blue-400 hover:bg-blue-500 text-white font-bold text-lg md:text-xl rounded-full shadow-lg hover:shadow-xl transition-all duration-150 cursor-pointer border-3 border-blue-500"
             >
               No
             </button>
