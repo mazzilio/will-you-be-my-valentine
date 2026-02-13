@@ -573,9 +573,10 @@ export default function ValentinePage() {
                 ref={noButtonRef}
                 onClick={handleNoClick}
                 style={{
+                  position: 'relative',
                   transform: `translate(${noButtonX}px, ${noButtonY}px)`,
                 }}
-                className="scrapbook-button fixed px-6 md:px-10 py-2 md:py-3 bg-blue-400 hover:bg-blue-500 text-white font-bold text-lg md:text-xl rounded-lg shadow-lg hover:shadow-xl transition-all duration-150 cursor-pointer border-2 border-blue-600"
+                className="scrapbook-button px-6 md:px-10 py-2 md:py-3 bg-blue-400 hover:bg-blue-500 text-white font-bold text-lg md:text-xl rounded-lg shadow-lg hover:shadow-xl transition-all duration-150 cursor-pointer border-2 border-blue-600"
               >
                 No
               </button>
