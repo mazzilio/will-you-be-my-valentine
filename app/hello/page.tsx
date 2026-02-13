@@ -91,11 +91,47 @@ export default function HelloPage() {
         `
       }}
     >
-      {/* Decorative elements */}
-      <div className="absolute top-10 left-10 text-4xl opacity-20">✿</div>
-      <div className="absolute top-20 right-20 text-5xl opacity-20">💕</div>
-      <div className="absolute bottom-20 left-20 text-4xl opacity-20">✨</div>
-      <div className="absolute bottom-10 right-10 text-5xl opacity-20">🌸</div>
+      {/* Decorative sticker elements */}
+      <img 
+        src="/stickers/flower.png" 
+        alt="" 
+        className="absolute top-10 left-10 w-16 h-16 opacity-30 transform rotate-12"
+      />
+      <img 
+        src="/stickers/cats.png" 
+        alt="" 
+        className="absolute top-20 right-20 w-20 h-20 opacity-30 transform -rotate-6"
+      />
+      <img 
+        src="/stickers/star.png" 
+        alt="" 
+        className="absolute bottom-20 left-20 w-16 h-16 opacity-30 transform -rotate-12"
+      />
+      <img 
+        src="/stickers/flower1.png" 
+        alt="" 
+        className="absolute bottom-10 right-10 w-20 h-20 opacity-30 transform rotate-6"
+      />
+      <img 
+        src="/stickers/cherry.png" 
+        alt="" 
+        className="absolute top-1/2 left-5 w-14 h-14 opacity-20 transform -rotate-3"
+      />
+      <img 
+        src="/stickers/strawberry.png" 
+        alt="" 
+        className="absolute top-1/3 right-10 w-14 h-14 opacity-20 transform rotate-12"
+      />
+      <img 
+        src="/stickers/miffy.png" 
+        alt="" 
+        className="absolute bottom-1/3 right-5 w-16 h-16 opacity-25 transform -rotate-6"
+      />
+      <img 
+        src="/stickers/star1.png" 
+        alt="" 
+        className="absolute top-2/3 left-16 w-12 h-12 opacity-20 transform rotate-45"
+      />
 
       <div className="max-w-3xl w-full text-center space-y-8 relative z-10">
         {/* Waving Cat with Polaroid Frame */}
