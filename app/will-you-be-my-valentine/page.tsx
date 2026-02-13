@@ -51,6 +51,22 @@ const placeholderStickers = [
   { id: 's12', src: '/stickers/twig.png' },
 ]
 
+const accessories = [
+  '/pins/clip1.png',
+  '/pins/clip.png',
+  '/pins/clip2.png',
+  '/pins/clip3.png',
+  '/pins/clip4.png',
+  '/pins/pin1.png',
+  '/pins/pin2.png',
+  '/pins/bow.png',
+  '/pins/bow1.png',
+]
+
+const getRandomAccessory = () => {
+  return accessories[Math.floor(Math.random() * accessories.length)]
+}
+
 const FloatingHearts = ({ hearts }: { hearts: Heart[] }) => {
   return (
     <div className="fixed inset-0 pointer-events-none z-50">
@@ -127,6 +143,11 @@ export default function ValentinePage() {
           y: 50 + Math.floor(index / 3) * 220,
           rotation: (Math.random() - 0.5) * 20,
           scale: 0.7 + Math.random() * 0.2,
+          accessory: {
+            src: getRandomAccessory(),
+            isFalling: false,
+            isAppearing: true,
+          },
         }))
         setImages(scrapbookImages)
       } catch (e) {
@@ -218,6 +239,14 @@ export default function ValentinePage() {
   const handleImageMouseDown = (e: any, imageId: string) => {
     if (answered) return
     setDraggedImageId(imageId)
+    
+    // Trigger accessory fall animation
+    setImages(images.map(img =>
+      img.id === imageId && img.accessory
+        ? { ...img, accessory: { ...img.accessory, isFalling: true, isAppearing: false } }
+        : img
+    ))
+    
     const image = images.find(img => img.id === imageId)
     if (image && imagesContainerRef.current) {
       const container = imagesContainerRef.current.getBoundingClientRect()
@@ -288,6 +317,17 @@ export default function ValentinePage() {
   }
 
   const handleMouseUp = () => {
+    // Add new accessory when drag ends
+    if (draggedImageId) {
+      setTimeout(() => {
+        setImages(prevImages => prevImages.map(img =>
+          img.id === draggedImageId
+            ? { ...img, accessory: { src: getRandomAccessory(), isFalling: false, isAppearing: true } }
+            : img
+        ))
+      }, 300)
+    }
+    
     setDraggedImageId(null)
     setDraggedStickerId(null)
   }
@@ -437,12 +477,45 @@ export default function ValentinePage() {
           50%, 100% { opacity: 0; }
         }
         
+        @keyframes accessoryFall {
+          0% {
+            transform: translate(-50%, 0) rotate(0deg);
+            opacity: 1;
+          }
+          100% {
+            transform: translate(-50%, 200px) rotate(180deg);
+            opacity: 0;
+          }
+        }
+        
+        @keyframes accessoryAppear {
+          0% {
+            transform: translate(-50%, -20px) scale(0);
+            opacity: 0;
+          }
+          50% {
+            transform: translate(-50%, -5px) scale(1.2);
+          }
+          100% {
+            transform: translate(-50%, 0) scale(1);
+            opacity: 1;
+          }
+        }
+        
         .animate-float {
           animation: float 3s ease-in-out infinite;
         }
         
         .animate-heartbeat {
           animation: heartbeat 1.5s ease-in-out infinite;
+        }
+        
+        .accessory-fall {
+          animation: accessoryFall 0.6s ease-in forwards;
+        }
+        
+        .accessory-appear {
+          animation: accessoryAppear 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
         }
 
         .written-text {
@@ -517,9 +590,31 @@ export default function ValentinePage() {
                 position: 'absolute',
                 cursor: draggedImageId === image.id ? 'grabbing' : 'grab',
               }}
-              className="select-none"
+              className="select-none relative"
             >
-              <div className="w-16 md:w-40 bg-white rounded-sm shadow-lg hover:shadow-xl transition-shadow p-0.5 md:p-2">
+              {/* Accessory (clip/pin/bow) */}
+              {image.accessory && !image.accessory.isFalling && (
+                <img
+                  src={image.accessory.src}
+                  alt="Accessory"
+                  className={`absolute -top-2 md:-top-3 left-1/2 -translate-x-1/2 w-6 md:w-10 h-6 md:h-10 object-contain pointer-events-none z-10 ${
+                    image.accessory.isAppearing ? 'accessory-appear' : ''
+                  }`}
+                  draggable={false}
+                />
+              )}
+              
+              {/* Falling accessory */}
+              {image.accessory && image.accessory.isFalling && (
+                <img
+                  src={image.accessory.src}
+                  alt="Falling Accessory"
+                  className="absolute -top-2 md:-top-3 left-1/2 -translate-x-1/2 w-6 md:w-10 h-6 md:h-10 object-contain pointer-events-none z-10 accessory-fall"
+                  draggable={false}
+                />
+              )}
+              
+              <div className="w-16 md:w-40 bg-white rounded-sm shadow-lg hover:shadow-xl transition-shadow p-0.5 md:p-2 relative">
                 <div className="w-full h-18 md:h-32 overflow-hidden">
                   <img
                     src={image.src}
