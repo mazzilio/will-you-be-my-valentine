@@ -148,9 +148,9 @@ export default function ValentinePage() {
           scale: 0.8,
           accessory: undefined,
         }))
-        
+
         setImages(scrapbookImages)
-        
+
         // Initialize random values and accessories after mount (client-side only)
         setTimeout(() => {
           setImages(prevImages => prevImages.map(img => ({
@@ -175,7 +175,7 @@ export default function ValentinePage() {
     if (images.length === 0) return
     if (positionsAdjustedRef.current) return
 
-      const adjust = () => {
+    const adjust = () => {
       const container = imagesContainerRef.current
       if (!container) {
         requestAnimationFrame(adjust)
@@ -253,14 +253,14 @@ export default function ValentinePage() {
   const handleImageMouseDown = (e: any, imageId: string) => {
     if (answered) return
     setDraggedImageId(imageId)
-    
+
     // Trigger accessory fall animation
     setImages(images.map(img =>
       img.id === imageId && img.accessory
         ? { ...img, accessory: { ...img.accessory, isFalling: true, isAppearing: false } }
         : img
     ))
-    
+
     const image = images.find(img => img.id === imageId)
     if (image && imagesContainerRef.current) {
       const container = imagesContainerRef.current.getBoundingClientRect()
@@ -308,10 +308,10 @@ export default function ValentinePage() {
       setImages(images.map(img =>
         img.id === draggedImageId
           ? {
-              ...img,
-              x: Math.max(0, Math.min(e.clientX - container.left - dragOffset.x, container.width - 120)),
-              y: Math.max(0, Math.min(e.clientY - container.top - dragOffset.y, container.height - 120)),
-            }
+            ...img,
+            x: Math.max(0, Math.min(e.clientX - container.left - dragOffset.x, container.width - 120)),
+            y: Math.max(0, Math.min(e.clientY - container.top - dragOffset.y, container.height - 120)),
+          }
           : img
       ))
     }
@@ -321,10 +321,10 @@ export default function ValentinePage() {
       setStickers(stickers.map(s =>
         s.id === draggedStickerId
           ? {
-              ...s,
-              x: Math.max(0, Math.min(e.clientX - container.left - dragOffset.x, container.width - 80)),
-              y: Math.max(0, Math.min(e.clientY - container.top - dragOffset.y, container.height - 80)),
-            }
+            ...s,
+            x: Math.max(0, Math.min(e.clientX - container.left - dragOffset.x, container.width - 80)),
+            y: Math.max(0, Math.min(e.clientY - container.top - dragOffset.y, container.height - 80)),
+          }
           : s
       ))
     }
@@ -342,11 +342,11 @@ export default function ValentinePage() {
         ))
       }, 300)
     }
-    
+
     setDraggedImageId(null)
     setDraggedStickerId(null)
   }
-  
+
   // Show alert after user has moved 3 images or added 3 stickers
   useEffect(() => {
     const totalInteractions = imagesMoved + stickersAdded
@@ -381,29 +381,29 @@ export default function ValentinePage() {
         if (distance < 120) {
           // Calculate direction away from cursor
           const angle = Math.atan2(buttonCenterY - e.clientY, buttonCenterX - e.clientX)
-          
+
           // Smooth movement: move gradually based on how close cursor is
           const moveSpeed = 0.3
           const pushDistance = (120 - distance) * moveSpeed
-          
+
           const moveX = Math.cos(angle) * pushDistance
           const moveY = Math.sin(angle) * pushDistance
 
           // Calculate new position with boundary constraints
           const newX = noButtonX + moveX
           const newY = noButtonY + moveY
-          
+
           // Get button dimensions for boundary checking
           const buttonWidth = buttonRect.width
           const buttonHeight = buttonRect.height
           const margin = 20 // Keep button 20px away from edges
-          
+
           // Constrain to viewport bounds
           const maxX = window.innerWidth - buttonCenterX - buttonWidth / 2 - margin
           const minX = -buttonCenterX + buttonWidth / 2 + margin
           const maxY = window.innerHeight - buttonCenterY - buttonHeight / 2 - margin
           const minY = -buttonCenterY + buttonHeight / 2 + margin
-          
+
           const constrainedX = Math.max(minX, Math.min(maxX, newX))
           const constrainedY = Math.max(minY, Math.min(maxY, newY))
 
@@ -468,7 +468,7 @@ export default function ValentinePage() {
       onPointerLeave={handleMouseUp as any}
     >
       <FloatingHearts hearts={hearts} />
-      
+
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&display=swap');
 
@@ -610,100 +610,100 @@ export default function ValentinePage() {
       `}</style>
 
       {/* Decorative sticker elements - scattered across entire page */}
-      <img 
-        src="/stickers/flower.png" 
-        alt="" 
+      <img
+        src="/stickers/flower.png"
+        alt=""
         className="absolute max-w-[70px] opacity-20 sticker-float z-0 pointer-events-none"
         style={{ top: '5%', left: '3%', '--rotate-start': '12deg', '--duration': '6s', '--delay': '0s' } as any}
       />
-      <img 
-        src="/stickers/cats.png" 
-        alt="" 
+      <img
+        src="/stickers/cats.png"
+        alt=""
         className="absolute max-w-[85px] opacity-20 sticker-wiggle z-0 pointer-events-none"
         style={{ top: '12%', right: '5%', '--rotate-start': '-6deg', '--duration': '5s', '--delay': '1s' } as any}
       />
-      <img 
-        src="/stickers/star.png" 
-        alt="" 
+      <img
+        src="/stickers/star.png"
+        alt=""
         className="absolute max-w-[65px] opacity-20 sticker-float z-0 pointer-events-none"
         style={{ bottom: '15%', left: '8%', '--rotate-start': '-12deg', '--duration': '7s', '--delay': '2s' } as any}
       />
-      <img 
-        src="/stickers/flower1.png" 
-        alt="" 
+      <img
+        src="/stickers/flower1.png"
+        alt=""
         className="absolute max-w-[80px] opacity-20 sticker-wiggle z-0 pointer-events-none"
         style={{ bottom: '8%', right: '4%', '--rotate-start': '6deg', '--duration': '6.5s', '--delay': '0.5s' } as any}
       />
-      <img 
-        src="/stickers/cherry.png" 
-        alt="" 
+      <img
+        src="/stickers/cherry.png"
+        alt=""
         className="absolute max-w-[60px] opacity-20 sticker-float z-0 pointer-events-none"
         style={{ top: '48%', left: '2%', '--rotate-start': '-3deg', '--duration': '5.5s', '--delay': '1.5s' } as any}
       />
-      <img 
-        src="/stickers/strawberry.png" 
-        alt="" 
+      <img
+        src="/stickers/strawberry.png"
+        alt=""
         className="absolute max-w-[68px] opacity-20 sticker-wiggle z-0 pointer-events-none"
         style={{ top: '25%', right: '12%', '--rotate-start': '12deg', '--duration': '6s', '--delay': '2.5s' } as any}
       />
-      <img 
-        src="/stickers/miffy.png" 
-        alt="" 
+      <img
+        src="/stickers/miffy.png"
+        alt=""
         className="absolute max-w-[72px] opacity-20 sticker-float z-0 pointer-events-none"
         style={{ bottom: '32%', right: '3%', '--rotate-start': '-6deg', '--duration': '7s', '--delay': '1s' } as any}
       />
-      <img 
-        src="/stickers/star1.png" 
-        alt="" 
+      <img
+        src="/stickers/star1.png"
+        alt=""
         className="absolute max-w-[58px] opacity-20 sticker-wiggle z-0 pointer-events-none"
         style={{ top: '65%', left: '6%', '--rotate-start': '25deg', '--duration': '5s', '--delay': '0s' } as any}
       />
-      <img 
-        src="/stickers/flower2.png" 
-        alt="" 
+      <img
+        src="/stickers/flower2.png"
+        alt=""
         className="absolute max-w-[55px] opacity-20 sticker-float z-0 pointer-events-none"
         style={{ top: '38%', right: '18%', '--rotate-start': '-15deg', '--duration': '6.5s', '--delay': '3s' } as any}
       />
-      <img 
-        src="/stickers/hearts.png" 
-        alt="" 
+      <img
+        src="/stickers/hearts.png"
+        alt=""
         className="absolute max-w-[63px] opacity-20 sticker-wiggle z-0 pointer-events-none"
         style={{ bottom: '42%', left: '15%', '--rotate-start': '8deg', '--duration': '6s', '--delay': '2s' } as any}
       />
-      <img 
-        src="/stickers/heart1.png" 
-        alt="" 
+      <img
+        src="/stickers/heart1.png"
+        alt=""
         className="absolute max-w-[50px] opacity-20 sticker-float z-0 pointer-events-none"
         style={{ top: '78%', right: '22%', '--rotate-start': '-25deg', '--duration': '7s', '--delay': '0.5s' } as any}
       />
-      <img 
-        src="/stickers/star2.png" 
-        alt="" 
+      <img
+        src="/stickers/star2.png"
+        alt=""
         className="absolute max-w-[56px] opacity-20 sticker-wiggle z-0 pointer-events-none"
         style={{ bottom: '55%', left: '22%', '--rotate-start': '35deg', '--duration': '5.5s', '--delay': '1.5s' } as any}
       />
-      <img 
-        src="/stickers/flower.png" 
-        alt="" 
+      <img
+        src="/stickers/flower.png"
+        alt=""
         className="absolute max-w-[62px] opacity-20 sticker-float z-0 pointer-events-none"
         style={{ top: '90%', left: '45%', '--rotate-start': '-18deg', '--duration': '6s', '--delay': '2.5s' } as any}
       />
-      <img 
-        src="/stickers/star.png" 
-        alt="" 
+      <img
+        src="/stickers/star.png"
+        alt=""
         className="absolute max-w-[54px] opacity-20 sticker-wiggle z-0 pointer-events-none"
         style={{ top: '3%', left: '50%', '--rotate-start': '22deg', '--duration': '7s', '--delay': '1s' } as any}
       />
-      <img 
-        src="/stickers/cherry.png" 
-        alt="" 
+      <img
+        src="/stickers/cherry.png"
+        alt=""
         className="absolute max-w-[58px] opacity-20 sticker-float z-0 pointer-events-none"
         style={{ bottom: '68%', right: '35%', '--rotate-start': '-8deg', '--duration': '5.5s', '--delay': '3s' } as any}
       />
 
       {/* Main Content */}
       <div className="flex-1 flex flex-col items-center justify-center w-full min-h-screen p-4 gap-6 relative z-10 bg-transparent">
-        
+
         {/* Instructional Text */}
         {!showAlert && !answered && (
           <div className="text-center mb-4 animate-fade-in">
@@ -715,7 +715,7 @@ export default function ValentinePage() {
             </p>
           </div>
         )}
-        
+
         {/* Alert Dialog - Positioned above corkboard */}
         {showAlert && !answered && (
           <div className="mb-4 animate-scale-in flex justify-center">
@@ -731,17 +731,17 @@ export default function ValentinePage() {
               <div className="bg-white border-2 border-[#a8a8a8] rounded-sm p-3 m-2">
                 {/* Letter Image */}
                 <div className="flex justify-center mb-3">
-                  <img 
-                    src="/images/letter.png" 
-                    alt="Letter" 
-                    className="w-16 h-16 object-contain animate-float"
+                  <img
+                    src="/images/letter.png"
+                    alt="Letter"
+                    className="w-20 h-20 object-contain animate-float"
                     draggable={false}
                   />
                 </div>
 
                 {/* Question Text */}
                 <p className="text-center text-sm font-mono tracking-wide text-[#b8b8b8] mb-3">
-                  read your message?
+                  will you be my valentine?
                 </p>
 
                 {/* Playful Text */}
@@ -795,7 +795,7 @@ export default function ValentinePage() {
             </div>
           </div>
         )}
-        
+
         {/* Scrapbook Paper */}
         {/* Outer corkboard background */}
         <div
@@ -814,80 +814,79 @@ export default function ValentinePage() {
             className="relative w-full max-w-3xl aspect-[4/3] cursor-grab active:cursor-grabbing rounded-lg overflow-hidden bg-transparent"
             style={{ boxSizing: 'border-box' }}
           >
-          
-          {/* Polaroid Images */}
-          {images.map((image) => (
-            <div
-              key={image.id}
-              onMouseDown={(e) => handleImageMouseDown(e, image.id)}
-              onPointerDown={(e) => handleImageMouseDown(e, image.id)}
-              style={{
-                transform: `translate(${image.x}px, ${image.y}px) rotate(${image.rotation}deg) scale(${image.scale})`,
-                position: 'absolute',
-                cursor: draggedImageId === image.id ? 'grabbing' : 'grab',
-              }}
-              className="select-none relative"
-            >
-              {/* Accessory (clip/pin/bow) */}
-              {image.accessory && !image.accessory.isFalling && (
-                <img
-                  src={image.accessory.src}
-                  alt="Accessory"
-                  className={`absolute -top-2 md:-top-3 left-1/2 -translate-x-1/2 w-6 md:w-10 h-6 md:h-10 object-contain pointer-events-none z-10 ${
-                    image.accessory.isAppearing ? 'accessory-appear' : ''
-                  }`}
-                  draggable={false}
-                />
-              )}
-              
-              {/* Falling accessory */}
-              {image.accessory && image.accessory.isFalling && (
-                <img
-                  src={image.accessory.src}
-                  alt="Falling Accessory"
-                  className="absolute -top-2 md:-top-3 left-1/2 -translate-x-1/2 w-6 md:w-10 h-6 md:h-10 object-contain pointer-events-none z-10 accessory-fall"
-                  draggable={false}
-                />
-              )}
-              
-              <div className="w-16 md:w-40 bg-white rounded-sm shadow-lg hover:shadow-xl transition-shadow p-0.5 md:p-2 relative">
-                <div className="w-full h-18 md:h-32 overflow-hidden">
+
+            {/* Polaroid Images */}
+            {images.map((image) => (
+              <div
+                key={image.id}
+                onMouseDown={(e) => handleImageMouseDown(e, image.id)}
+                onPointerDown={(e) => handleImageMouseDown(e, image.id)}
+                style={{
+                  transform: `translate(${image.x}px, ${image.y}px) rotate(${image.rotation}deg) scale(${image.scale})`,
+                  position: 'absolute',
+                  cursor: draggedImageId === image.id ? 'grabbing' : 'grab',
+                }}
+                className="select-none relative"
+              >
+                {/* Accessory (clip/pin/bow) */}
+                {image.accessory && !image.accessory.isFalling && (
                   <img
-                    src={image.src}
-                    alt={`Memory ${image.id}`}
-                    className="w-full h-full object-cover"
+                    src={image.accessory.src}
+                    alt="Accessory"
+                    className={`absolute -top-2 md:-top-3 left-1/2 -translate-x-1/2 w-6 md:w-10 h-6 md:h-10 object-contain pointer-events-none z-10 ${image.accessory.isAppearing ? 'accessory-appear' : ''
+                      }`}
                     draggable={false}
                   />
-                </div>
-                <div className="mt-0.5 md:mt-2 px-1 md:px-2 text-center">
-                  <p className="text-[8px] md:text-xs text-gray-400 font-semibold">Memory</p>
+                )}
+
+                {/* Falling accessory */}
+                {image.accessory && image.accessory.isFalling && (
+                  <img
+                    src={image.accessory.src}
+                    alt="Falling Accessory"
+                    className="absolute -top-2 md:-top-3 left-1/2 -translate-x-1/2 w-6 md:w-10 h-6 md:h-10 object-contain pointer-events-none z-10 accessory-fall"
+                    draggable={false}
+                  />
+                )}
+
+                <div className="w-16 md:w-40 bg-white rounded-sm shadow-lg hover:shadow-xl transition-shadow p-0.5 md:p-2 relative">
+                  <div className="w-full h-18 md:h-32 overflow-hidden">
+                    <img
+                      src={image.src}
+                      alt={`Memory ${image.id}`}
+                      className="w-full h-full object-cover"
+                      draggable={false}
+                    />
+                  </div>
+                  <div className="mt-0.5 md:mt-2 px-1 md:px-2 text-center">
+                    <p className="text-[8px] md:text-xs text-gray-400 font-semibold">Memory</p>
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
+            ))}
 
-          {/* Placed Stickers */}
-          {stickers.map((sticker) => (
-            <div
-              key={sticker.id}
-              onMouseDown={(e) => handlePlacedStickerMouseDown(e, sticker.id)}
-              onPointerDown={(e) => handlePlacedStickerMouseDown(e, sticker.id)}
-              style={{
-                transform: `translate(${sticker.x}px, ${sticker.y}px) rotate(${sticker.rotation}deg) scale(${sticker.scale})`,
-                position: 'absolute',
-                cursor: draggedStickerId === sticker.id ? 'grabbing' : 'grab',
-                touchAction: 'none',
-              }}
-              className="select-none"
-            >
-              <img
-                src={sticker.src}
-                alt="Sticker"
-                className="w-20 h-20 md:w-28 md:h-28 object-contain"
-                draggable={false}
-              />
-            </div>
-          ))}
+            {/* Placed Stickers */}
+            {stickers.map((sticker) => (
+              <div
+                key={sticker.id}
+                onMouseDown={(e) => handlePlacedStickerMouseDown(e, sticker.id)}
+                onPointerDown={(e) => handlePlacedStickerMouseDown(e, sticker.id)}
+                style={{
+                  transform: `translate(${sticker.x}px, ${sticker.y}px) rotate(${sticker.rotation}deg) scale(${sticker.scale})`,
+                  position: 'absolute',
+                  cursor: draggedStickerId === sticker.id ? 'grabbing' : 'grab',
+                  touchAction: 'none',
+                }}
+                className="select-none"
+              >
+                <img
+                  src={sticker.src}
+                  alt="Sticker"
+                  className="w-20 h-20 md:w-28 md:h-28 object-contain"
+                  draggable={false}
+                />
+              </div>
+            ))}
           </div>
         </div>
 
