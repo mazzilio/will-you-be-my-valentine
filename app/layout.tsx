@@ -4,7 +4,10 @@ import { Geist, Geist_Mono } from 'next/font/google'
 import './globals.css'
 
 const _geist = Geist({ subsets: ['latin'] })
-const _geistMono = Geist_Mono({ subsets: ['latin'] })
+const geistMono = Geist_Mono({ 
+  subsets: ['latin'],
+  variable: '--font-geist-mono',
+})
 
 export const metadata: Metadata = {
   title: 'Will You Be My Valentine?',
@@ -19,7 +22,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="font-sans antialiased">{children}</body>
+      <body className={`${geistMono.variable} font-mono antialiased`}>{children}</body>
     </html>
   )
 }
