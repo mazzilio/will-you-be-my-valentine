@@ -176,7 +176,7 @@ export default function ValentinePage() {
 	const positionsAdjustedRef = useRef(false);
 	const stickerCountRef = useRef(0);
 
-	// Load images from localStorage
+	// Load images from localStorage (uploaded or defaults – same treatment)
 	useEffect(() => {
 		let savedImages = localStorage.getItem('valentineImages');
 		if (!savedImages) {
@@ -185,12 +185,14 @@ export default function ValentinePage() {
 		if (savedImages) {
 			try {
 				const parsed = JSON.parse(savedImages);
+				// Start with neutral positions; position effect will set grid for mobile/desktop
+				positionsAdjustedRef.current = false;
 				const scrapbookImages: ScrapbookImage[] = parsed.map(
 					(src: string, index: number) => ({
 						id: `img-${index}`,
 						src,
-						x: 40 + (index % 3) * 200,
-						y: 50 + Math.floor(index / 3) * 220,
+						x: 0,
+						y: 0,
 						rotation: 0,
 						scale: 0.8,
 						accessory: undefined,
@@ -221,7 +223,7 @@ export default function ValentinePage() {
 		}
 	}, []);
 
-	// Center initial polaroid positions inside the interactive board (run once)
+	// Center polaroid positions in the same grid for both uploaded and default images (mobile + desktop)
 	useEffect(() => {
 		if (images.length === 0) return;
 		if (positionsAdjustedRef.current) return;
@@ -236,7 +238,7 @@ export default function ValentinePage() {
 			const rect = container.getBoundingClientRect();
 			const isNarrow = window.innerWidth < 768;
 			const isDesktop = window.innerWidth >= 1024;
-			// Mobile: always 3 cols, fixed corkboard. Desktop: 4 cols when many images so all fit
+			// Same layout rules for any image source (uploaded or defaults)
 			const cols = isNarrow
 				? Math.min(3, images.length)
 				: isDesktop && images.length > 6
@@ -244,7 +246,6 @@ export default function ValentinePage() {
 					: Math.min(3, images.length);
 			const polaroidW = isNarrow ? 56 : 160;
 			const polaroidH = isNarrow ? 72 : 220;
-			// Mobile: spread out so not piled. Desktop: overlapping spacing.
 			const gapX = isNarrow ? polaroidW + 36 : polaroidW - 26;
 			const gapY = isNarrow ? polaroidH - 20 : polaroidH - 28;
 			const edgePad = isNarrow ? 10 : 24;
@@ -252,7 +253,6 @@ export default function ValentinePage() {
 				rect.width / 2 - ((cols - 1) / 2) * gapX - polaroidW / 2;
 			const startY = rect.height * (isNarrow ? 0.1 : 0.14);
 
-			// Only grow board height on desktop with many images; mobile stays inside corkboard
 			if (isNarrow) {
 				setBoardMinHeight(null);
 			} else {
@@ -275,7 +275,10 @@ export default function ValentinePage() {
 			setImages(newImages);
 		};
 
-		adjust();
+		// Run after layout so container dimensions are correct for both uploads and defaults
+		requestAnimationFrame(() => {
+			requestAnimationFrame(adjust);
+		});
 	}, [images.length, isMobile]);
 
 	// Detect mobile (match woohoo: 1024 so desktop shows all)
