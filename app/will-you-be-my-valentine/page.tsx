@@ -555,6 +555,21 @@ export default function ValentinePage() {
         .animate-scale-in {
           animation: scaleIn 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
         }
+        
+        @keyframes fadeIn {
+          0% {
+            opacity: 0;
+            transform: translateY(-10px);
+          }
+          100% {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+        
+        .animate-fade-in {
+          animation: fadeIn 0.6s ease-out forwards;
+        }
 
         .written-text {
           font-family: 'Caveat', cursive;
@@ -686,6 +701,19 @@ export default function ValentinePage() {
 
       {/* Main Content */}
       <div className="flex-1 flex flex-col items-center justify-center w-full min-h-screen p-4 gap-6 relative z-10 bg-transparent">
+        
+        {/* Instructional Text */}
+        {!showAlert && !answered && (
+          <div className="text-center mb-4 animate-fade-in">
+            <p className="text-lg md:text-2xl font-mono tracking-wide text-[#6b6b6b] mb-2">
+              Decorate your board!
+            </p>
+            <p className="text-sm md:text-base font-mono text-[#a8a8a8]">
+              Drag stickers and move polaroids to create your scrapbook
+            </p>
+          </div>
+        )}
+        
         {/* Scrapbook Paper */}
         {/* Outer corkboard background */}
         <div
