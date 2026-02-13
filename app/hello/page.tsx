@@ -36,6 +36,19 @@ export default function HelloPage() {
   }
 
   const handleUseDefaults = () => {
+    const defaultImages = [
+      'https://via.placeholder.com/280x280/FFB6C1/ffffff?text=Memory+1',
+      'https://via.placeholder.com/280x280/98FF98/ffffff?text=Memory+2',
+      'https://via.placeholder.com/280x280/ADD8E6/ffffff?text=Memory+3',
+      'https://via.placeholder.com/280x280/FFDAB9/ffffff?text=Memory+4',
+      'https://via.placeholder.com/280x280/FFD1DC/ffffff?text=Memory+5',
+      'https://via.placeholder.com/280x280/E6E6FA/ffffff?text=Memory+6',
+      'https://via.placeholder.com/280x280/FFE4B5/ffffff?text=Memory+7',
+      'https://via.placeholder.com/280x280/F0E68C/ffffff?text=Memory+8',
+      'https://via.placeholder.com/280x280/DDA0DD/ffffff?text=Memory+9',
+      'https://via.placeholder.com/280x280/B0E0E6/ffffff?text=Memory+10',
+    ]
+    localStorage.setItem('valentineImages', JSON.stringify(defaultImages))
     localStorage.setItem('hasSeenIntro', 'true')
     router.push('/will-you-be-my-valentine')
   }
