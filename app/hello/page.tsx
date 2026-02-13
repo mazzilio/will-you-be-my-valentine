@@ -64,16 +64,17 @@ export default function HelloPage() {
 
   const handleUseDefaults = () => {
     const defaultImages = [
-      'https://via.placeholder.com/280x280/FFB6C1/ffffff?text=Memory+1',
-      'https://via.placeholder.com/280x280/98FF98/ffffff?text=Memory+2',
-      'https://via.placeholder.com/280x280/ADD8E6/ffffff?text=Memory+3',
-      'https://via.placeholder.com/280x280/FFDAB9/ffffff?text=Memory+4',
-      'https://via.placeholder.com/280x280/FFD1DC/ffffff?text=Memory+5',
-      'https://via.placeholder.com/280x280/E6E6FA/ffffff?text=Memory+6',
-      'https://via.placeholder.com/280x280/FFE4B5/ffffff?text=Memory+7',
-      'https://via.placeholder.com/280x280/F0E68C/ffffff?text=Memory+8',
-      'https://via.placeholder.com/280x280/DDA0DD/ffffff?text=Memory+9',
-      'https://via.placeholder.com/280x280/B0E0E6/ffffff?text=Memory+10',
+      '/images/0701286_0005.JPG',
+      '/images/0701286_0009.JPG',
+      '/images/CIMG3523.JPG',
+      '/images/CNV00009.JPG',
+      '/images/DSC00612.JPG',
+      '/images/DSC00718.JPG',
+      '/images/DSC00795.JPG',
+      '/images/DSC00866.JPG',
+      '/images/IMG_6006.JPG',
+      '/images/IMG_9208.JPG',
+      '/images/IMG_9214.JPG',
     ]
     localStorage.setItem('valentineDefaults', JSON.stringify(defaultImages))
     localStorage.setItem('hasSeenIntro', 'true')
@@ -191,6 +192,15 @@ export default function HelloPage() {
       <img src="/stickers/twig.png" alt="" className="absolute max-w-[60px] opacity-60 sticker-wiggle z-0" style={{ right: '8%', bottom: '20%', '--rotate-start': '-6deg', '--duration': '6.7s', '--delay': '1.6s' } as any} />
       <img src="/stickers/star1.png" alt="" className="absolute max-w-[68px] opacity-60 sticker-float z-0" style={{ left: '30%', bottom: '10%', '--rotate-start': '6deg', '--duration': '7s', '--delay': '0.6s' } as any} />
       <img src="/stickers/strawberry.png" alt="" className="absolute max-w-[76px] opacity-60 sticker-wiggle z-0" style={{ left: '50%', top: '18%', '--rotate-start': '14deg', '--duration': '6.1s', '--delay': '1.4s' } as any} />
+      <img src="/stickers/heart.png" alt="" className="absolute max-w-[72px] opacity-60 sticker-float z-0" style={{ right: '10%', top: '24%', '--rotate-start': '-12deg', '--duration': '5.8s', '--delay': '2.2s' } as any} />
+      <img src="/stickers/camera.png" alt="" className="absolute max-w-[66px] opacity-60 sticker-wiggle z-0" style={{ left: '20%', top: '6%', '--rotate-start': '5deg', '--duration': '6.3s', '--delay': '0.4s' } as any} />
+      <img src="/stickers/heartletter.png" alt="" className="absolute max-w-[68px] opacity-60 sticker-float z-0" style={{ right: '26%', top: '6%', '--rotate-start': '11deg', '--duration': '5.9s', '--delay': '1s' } as any} />
+      <img src="/stickers/jiji.png" alt="" className="absolute max-w-[70px] opacity-60 sticker-wiggle z-0" style={{ right: '38%', bottom: '30%', '--rotate-start': '8deg', '--duration': '5.7s', '--delay': '2.8s' } as any} />
+      <img src="/stickers/heartbutter.png" alt="" className="absolute max-w-[74px] opacity-60 sticker-float z-0" style={{ left: '6%', bottom: '48%', '--rotate-start': '-9deg', '--duration': '6.1s', '--delay': '1.3s' } as any} />
+      <img src="/stickers/miffybread.png" alt="" className="absolute max-w-[64px] opacity-60 sticker-wiggle z-0" style={{ left: '48%', bottom: '4%', '--rotate-start': '-4deg', '--duration': '6.4s', '--delay': '0.9s' } as any} />
+      <img src="/stickers/crayons.png" alt="" className="absolute max-w-[72px] opacity-60 sticker-float z-0" style={{ right: '6%', bottom: '38%', '--rotate-start': '9deg', '--duration': '5.6s', '--delay': '1.8s' } as any} />
+      <img src="/stickers/heartlock.png" alt="" className="absolute max-w-[70px] opacity-60 sticker-wiggle z-0" style={{ left: '35%', top: '55%', '--rotate-start': '7deg', '--duration': '6.2s', '--delay': '2.4s' } as any} />
+      <img src="/stickers/finn.png" alt="" className="absolute max-w-[68px] opacity-60 sticker-float z-0" style={{ right: '14%', bottom: '12%', '--rotate-start': '-5deg', '--duration': '5.5s', '--delay': '0.7s' } as any} />
 
       <div className="max-w-3xl w-full text-center space-y-8 relative z-10">
         {/* Title with handwritten style */}

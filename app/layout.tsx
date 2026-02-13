@@ -21,8 +21,10 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
-      <body className={`${geistMono.variable} font-mono antialiased`}>{children}</body>
+    <html lang="en" suppressHydrationWarning>
+      <body className={`${geistMono.variable} font-mono antialiased`} suppressHydrationWarning>
+        {children}
+      </body>
     </html>
   )
 }
