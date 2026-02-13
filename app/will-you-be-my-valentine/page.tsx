@@ -80,6 +80,7 @@ const FloatingHearts = ({ hearts }: { hearts: Heart[] }) => {
 export default function ValentinePage() {
   const router = useRouter()
   const [images, setImages] = useState<ScrapbookImage[]>([])
+  const [selectedImageIds, setSelectedImageIds] = useState<string[]>([])
   const [stickers, setStickers] = useState<Sticker[]>([])
   const [draggedImageId, setDraggedImageId] = useState<string | null>(null)
   const [draggedStickerId, setDraggedStickerId] = useState<string | null>(null)
