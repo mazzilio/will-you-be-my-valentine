@@ -88,3 +88,34 @@
     @apply bg-background text-foreground;
   }
 }
+
+@keyframes wiggle {
+  0%, 100% {
+    transform: rotate(var(--rotate-start)) translateY(0px);
+  }
+  25% {
+    transform: rotate(calc(var(--rotate-start) + 3deg)) translateY(-3px);
+  }
+  75% {
+    transform: rotate(calc(var(--rotate-start) - 3deg)) translateY(3px);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: rotate(var(--rotate-start)) translateY(0px) translateX(0px);
+  }
+  50% {
+    transform: rotate(calc(var(--rotate-start) + 2deg)) translateY(-8px) translateX(4px);
+  }
+}
+
+.sticker-wiggle {
+  animation: wiggle var(--duration) ease-in-out infinite;
+  animation-delay: var(--delay);
+}
+
+.sticker-float {
+  animation: float var(--duration) ease-in-out infinite;
+  animation-delay: var(--delay);
+}
