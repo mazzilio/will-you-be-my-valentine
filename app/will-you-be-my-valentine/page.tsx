@@ -333,7 +333,7 @@ export default function ValentinePage() {
   }
 
   const handleYesClick = () => {
-    setAnswered(true)
+    router.push('/woohoo')
   }
 
   if (answered) {
