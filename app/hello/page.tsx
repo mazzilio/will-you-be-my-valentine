@@ -95,25 +95,25 @@ export default function HelloPage() {
       <img 
         src="/stickers/flower.png" 
         alt="" 
-        className="absolute max-w-[70px] opacity-25 sticker-float z-0"
+        className="absolute max-w-[70px] opacity-20 sticker-float z-0"
         style={{ top: '5%', left: '3%', '--rotate-start': '12deg', '--duration': '6s', '--delay': '0s' } as any}
       />
       <img 
         src="/stickers/cats.png" 
         alt="" 
-        className="absolute max-w-[85px] opacity-30 sticker-wiggle z-0"
+        className="absolute max-w-[85px] opacity-20 sticker-wiggle z-0"
         style={{ top: '12%', right: '5%', '--rotate-start': '-6deg', '--duration': '5s', '--delay': '1s' } as any}
       />
       <img 
         src="/stickers/star.png" 
         alt="" 
-        className="absolute max-w-[65px] opacity-25 sticker-float z-0"
+        className="absolute max-w-[65px] opacity-20 sticker-float z-0"
         style={{ bottom: '15%', left: '8%', '--rotate-start': '-12deg', '--duration': '7s', '--delay': '2s' } as any}
       />
       <img 
         src="/stickers/flower1.png" 
         alt="" 
-        className="absolute max-w-[80px] opacity-28 sticker-wiggle z-0"
+        className="absolute max-w-[80px] opacity-20 sticker-wiggle z-0"
         style={{ bottom: '8%', right: '4%', '--rotate-start': '6deg', '--duration': '6.5s', '--delay': '0.5s' } as any}
       />
       <img 
@@ -125,13 +125,13 @@ export default function HelloPage() {
       <img 
         src="/stickers/strawberry.png" 
         alt="" 
-        className="absolute max-w-[68px] opacity-22 sticker-wiggle z-0"
+        className="absolute max-w-[68px] opacity-20 sticker-wiggle z-0"
         style={{ top: '25%', right: '12%', '--rotate-start': '12deg', '--duration': '6s', '--delay': '2.5s' } as any}
       />
       <img 
         src="/stickers/miffy.png" 
         alt="" 
-        className="absolute max-w-[72px] opacity-26 sticker-float z-0"
+        className="absolute max-w-[72px] opacity-20 sticker-float z-0"
         style={{ bottom: '32%', right: '3%', '--rotate-start': '-6deg', '--duration': '7s', '--delay': '1s' } as any}
       />
       <img 
@@ -143,19 +143,19 @@ export default function HelloPage() {
       <img 
         src="/stickers/flower2.png" 
         alt="" 
-        className="absolute max-w-[55px] opacity-24 sticker-float z-0"
+        className="absolute max-w-[55px] opacity-20 sticker-float z-0"
         style={{ top: '38%', right: '18%', '--rotate-start': '-15deg', '--duration': '6.5s', '--delay': '3s' } as any}
       />
       <img 
         src="/stickers/hearts.png" 
         alt="" 
-        className="absolute max-w-[63px] opacity-22 sticker-wiggle z-0"
+        className="absolute max-w-[63px] opacity-20 sticker-wiggle z-0"
         style={{ bottom: '42%', left: '15%', '--rotate-start': '8deg', '--duration': '6s', '--delay': '2s' } as any}
       />
       <img 
         src="/stickers/heart1.png" 
         alt="" 
-        className="absolute max-w-[50px] opacity-18 sticker-float z-0"
+        className="absolute max-w-[50px] opacity-20 sticker-float z-0"
         style={{ top: '78%', right: '22%', '--rotate-start': '-25deg', '--duration': '7s', '--delay': '0.5s' } as any}
       />
       <img 
@@ -167,19 +167,19 @@ export default function HelloPage() {
       <img 
         src="/stickers/flower.png" 
         alt="" 
-        className="absolute max-w-[62px] opacity-18 sticker-float z-0"
+        className="absolute max-w-[62px] opacity-20 sticker-float z-0"
         style={{ top: '90%', left: '45%', '--rotate-start': '-18deg', '--duration': '6s', '--delay': '2.5s' } as any}
       />
       <img 
         src="/stickers/star.png" 
         alt="" 
-        className="absolute max-w-[54px] opacity-16 sticker-wiggle z-0"
+        className="absolute max-w-[54px] opacity-20 sticker-wiggle z-0"
         style={{ top: '3%', left: '50%', '--rotate-start': '22deg', '--duration': '7s', '--delay': '1s' } as any}
       />
       <img 
         src="/stickers/cherry.png" 
         alt="" 
-        className="absolute max-w-[58px] opacity-19 sticker-float z-0"
+        className="absolute max-w-[58px] opacity-20 sticker-float z-0"
         style={{ bottom: '68%', right: '35%', '--rotate-start': '-8deg', '--duration': '5.5s', '--delay': '3s' } as any}
       />
 
@@ -212,67 +212,80 @@ export default function HelloPage() {
           Hello! Let's Create Your Valentine
         </h1>
 
-        {/* Upload Section - Alert Style */}
-        <div className="w-full max-w-2xl mx-auto bg-[#f5f0e8] border-4 border-[#a8a8a8] rounded-sm shadow-2xl p-6 md:p-8">
-          {/* Alert Header */}
-          <div className="text-center mb-6">
-            <h2 className="text-3xl md:text-4xl font-mono tracking-widest text-[#ffc0cb] mb-4">
-              Upload Photos
+        {/* Upload Section - Window Style */}
+        <div 
+          className="w-full max-w-2xl mx-auto bg-[#d8b5e8] border-4 border-[#6b4d7a] rounded-lg shadow-[8px_8px_0px_rgba(0,0,0,0.3)] relative"
+        >
+          {/* Title Bar */}
+          <div className="bg-[#d8b5e8] border-b-4 border-[#6b4d7a] rounded-t-md p-3 flex items-center gap-2">
+            {/* Window Buttons */}
+            <div className="flex gap-2">
+              <div className="w-4 h-4 rounded-full bg-[#ff6b6b] border-2 border-[#cc5555]"></div>
+              <div className="w-4 h-4 rounded-full bg-[#f9e65c] border-2 border-[#c7b749]"></div>
+              <div className="w-4 h-4 rounded-full bg-[#5cdb5c] border-2 border-[#49af49]"></div>
+            </div>
+            {/* Title */}
+            <h2 className="text-2xl md:text-3xl font-mono tracking-widest text-[#2d1f3d] flex-1 text-center -ml-16">
+              UPLOAD PHOTOS
             </h2>
           </div>
 
-          {/* Inner Content Box */}
-          <div className="bg-white border-2 border-[#a8a8a8] rounded-sm p-6 md:p-8">
+          {/* Inner Content Area */}
+          <div className="bg-[#fffbea] p-6 md:p-8 rounded-b-md">
             {/* Camera Icon */}
             <div className="flex justify-center mb-6">
-              <svg 
-                width="100" 
-                height="80" 
-                viewBox="0 0 100 80" 
-                className="cursor-pointer hover:scale-110 transition-transform"
+              <div 
+                className="cursor-pointer hover:scale-105 transition-transform"
                 onClick={() => fileInputRef.current?.click()}
               >
-                <rect 
-                  x="10" 
-                  y="20" 
-                  width="80" 
-                  height="50" 
-                  rx="6" 
-                  fill="#ffc0cb" 
-                  stroke="#ffb0c0" 
-                  strokeWidth="2"
-                />
-                <rect 
-                  x="35" 
-                  y="10" 
-                  width="30" 
-                  height="15" 
-                  rx="4" 
-                  fill="#ffc0cb" 
-                  stroke="#ffb0c0" 
-                  strokeWidth="2"
-                />
-                <circle 
-                  cx="50" 
-                  cy="45" 
-                  r="15" 
-                  fill="white" 
-                  stroke="#ffb0c0" 
-                  strokeWidth="2"
-                />
-                <circle 
-                  cx="50" 
-                  cy="45" 
-                  r="10" 
-                  fill="#ffb0c0"
-                />
-                <circle 
-                  cx="75" 
-                  cy="30" 
-                  r="4" 
-                  fill="white"
-                />
-              </svg>
+                <svg 
+                  width="100" 
+                  height="80" 
+                  viewBox="0 0 100 80" 
+                  className="drop-shadow-lg"
+                >
+                  <rect 
+                    x="10" 
+                    y="20" 
+                    width="80" 
+                    height="50" 
+                    rx="6" 
+                    fill="#ffc0cb" 
+                    stroke="#d8a0b0" 
+                    strokeWidth="3"
+                  />
+                  <rect 
+                    x="35" 
+                    y="10" 
+                    width="30" 
+                    height="15" 
+                    rx="4" 
+                    fill="#ffc0cb" 
+                    stroke="#d8a0b0" 
+                    strokeWidth="3"
+                  />
+                  <circle 
+                    cx="50" 
+                    cy="45" 
+                    r="15" 
+                    fill="white" 
+                    stroke="#d8a0b0" 
+                    strokeWidth="3"
+                  />
+                  <circle 
+                    cx="50" 
+                    cy="45" 
+                    r="10" 
+                    fill="#d8a0b0"
+                  />
+                  <circle 
+                    cx="75" 
+                    cy="30" 
+                    r="4" 
+                    fill="white"
+                  />
+                </svg>
+              </div>
             </div>
 
             <input
@@ -285,25 +298,25 @@ export default function HelloPage() {
             />
 
             {/* Upload Message */}
-            <p className="text-center text-xl md:text-2xl font-mono tracking-wide text-[#b8b8b8] mb-6">
+            <p className="text-center text-xl md:text-2xl font-mono tracking-wide text-[#6b6b6b] mb-6">
               add your special photos?
             </p>
 
             {uploadedImages.length > 0 && (
               <div className="mb-6">
-                <p className="text-center text-lg font-mono text-[#ffc0cb] mb-4">
+                <p className="text-center text-lg font-mono text-[#d8a0b0] mb-4">
                   {uploadedImages.length} photo{uploadedImages.length !== 1 ? 's' : ''} uploaded!
                 </p>
                 <div className="flex flex-wrap gap-3 justify-center">
                   {uploadedImages.map((img, idx) => (
                     <div 
                       key={idx} 
-                      className="relative bg-white p-2 shadow-lg border-2 border-[#d8d8d8]"
+                      className="relative bg-white p-2 shadow-[4px_4px_0px_rgba(0,0,0,0.2)] border-3 border-[#d8d8d8]"
                     >
                       <button
                         onClick={() => handleRemoveImage(idx)}
                         aria-label={`Remove photo ${idx + 1}`}
-                        className="absolute -top-2 -right-2 w-6 h-6 bg-[#ffc0cb] text-white rounded-sm flex items-center justify-center text-xs font-mono hover:bg-[#ffb0bb] transition"
+                        className="absolute -top-2 -right-2 w-7 h-7 bg-[#ff6b6b] text-white rounded-sm flex items-center justify-center text-xs font-mono font-bold hover:bg-[#ff5555] transition shadow-md"
                       >
                         X
                       </button>
@@ -324,14 +337,14 @@ export default function HelloPage() {
               <button
                 onClick={() => (uploadedImages.length > 0 || hasDefaults) && handleContinue()}
                 disabled={!(uploadedImages.length > 0 || hasDefaults)}
-                className="px-8 py-4 bg-[#ffc0cb] text-[#b8b8b8] text-xl font-mono tracking-widest hover:bg-[#ffb0bb] transition-all duration-200 border-2 border-[#ffb0c0] rounded-sm shadow-md hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
+                className="px-8 py-4 bg-[#ffc0cb] text-[#2d1f3d] text-xl font-mono tracking-widest font-bold hover:bg-[#ffb0bb] transition-all duration-200 border-3 border-[#d8a0b0] rounded-md shadow-[4px_4px_0px_rgba(0,0,0,0.2)] hover:shadow-[6px_6px_0px_rgba(0,0,0,0.2)] hover:translate-x-[-2px] hover:translate-y-[-2px] disabled:opacity-50 disabled:cursor-not-allowed active:shadow-[2px_2px_0px_rgba(0,0,0,0.2)] active:translate-x-[2px] active:translate-y-[2px]"
               >
                 CONTINUE
               </button>
 
               <button
                 onClick={handleUseDefaults}
-                className="px-8 py-4 bg-[#f5f0e8] text-[#b8b8b8] text-xl font-mono tracking-widest hover:bg-[#ebe6de] transition-all duration-200 border-2 border-[#d8d8d8] rounded-sm shadow-md hover:shadow-lg"
+                className="px-8 py-4 bg-[#fff9d4] text-[#2d1f3d] text-xl font-mono tracking-widest font-bold hover:bg-[#fff5c0] transition-all duration-200 border-3 border-[#d8ca8e] rounded-md shadow-[4px_4px_0px_rgba(0,0,0,0.2)] hover:shadow-[6px_6px_0px_rgba(0,0,0,0.2)] hover:translate-x-[-2px] hover:translate-y-[-2px] active:shadow-[2px_2px_0px_rgba(0,0,0,0.2)] active:translate-x-[2px] active:translate-y-[2px]"
               >
                 USE DEFAULTS
               </button>
