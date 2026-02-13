@@ -1,7 +1,6 @@
 'use client'
 
 import { useState, useEffect, useRef } from 'react'
-import Image from 'next/image'
 
 const valentineImages = [
   'https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=500&h=500&fit=crop',
@@ -113,11 +112,9 @@ export default function Page() {
       <div className="min-h-screen bg-gradient-to-br from-pink-200 via-rose-100 to-pink-300 flex items-center justify-center p-4">
         <div className="text-center space-y-8 max-w-2xl">
           <div className="relative h-64 md:h-80 w-full">
-            <Image
+            <img
               src="https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=600&h=600&fit=crop"
               alt="Happy Valentine"
-              width={600}
-              height={600}
               className="w-full h-full object-cover rounded-3xl shadow-2xl"
             />
           </div>
@@ -172,13 +169,10 @@ export default function Page() {
         <div className="relative h-64 md:h-80 w-64 md:w-80">
           <div className="absolute inset-0 bg-gradient-to-br from-pink-400 to-rose-400 rounded-3xl blur-2xl opacity-50 animate-pulse" />
           <div className="relative h-full w-full rounded-3xl overflow-hidden shadow-2xl border-4 border-pink-300">
-            <Image
+            <img
               src={valentineImages[currentImageIndex]}
               alt="Valentine"
-              width={400}
-              height={400}
               className="w-full h-full object-cover transition-opacity duration-500"
-              priority
             />
           </div>
         </div>
