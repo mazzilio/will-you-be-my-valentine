@@ -252,7 +252,7 @@ export default function ValentinePage() {
         setLastHeartTime(now)
       }
 
-      // Make no button run away with boundary checking
+      // Make no button move smoothly away from cursor
       if (noButtonRef.current) {
         const buttonRect = noButtonRef.current.getBoundingClientRect()
         const buttonCenterX = buttonRect.left + buttonRect.width / 2
@@ -262,32 +262,19 @@ export default function ValentinePage() {
           (e.clientX - buttonCenterX) ** 2 + (e.clientY - buttonCenterY) ** 2
         )
 
-        if (distance < 150) {
-          let newX = 0
-          let newY = 0
-          let validPosition = false
+        if (distance < 120) {
+          // Calculate direction away from cursor
+          const angle = Math.atan2(buttonCenterY - e.clientY, buttonCenterX - e.clientX)
+          
+          // Smooth movement: move gradually based on how close cursor is
+          const moveSpeed = 0.3
+          const pushDistance = (120 - distance) * moveSpeed
+          
+          const moveX = Math.cos(angle) * pushDistance
+          const moveY = Math.sin(angle) * pushDistance
 
-          for (let attempt = 0; attempt < 5; attempt++) {
-            const angle = Math.atan2(buttonCenterY - e.clientY, buttonCenterX - e.clientX)
-            const moveDistance = 100 + attempt * 50
-            newX = Math.cos(angle) * moveDistance
-            newY = Math.sin(angle) * moveDistance
-
-            const futureX = buttonCenterX + newX
-            const futureY = buttonCenterY + newY
-            if (futureX > 50 && futureX < window.innerWidth - 50 && futureY > 50 && futureY < window.innerHeight - 50) {
-              validPosition = true
-              break
-            }
-          }
-
-          if (!validPosition) {
-            newX = (Math.random() - 0.5) * (window.innerWidth - 200)
-            newY = (Math.random() - 0.5) * (window.innerHeight - 200)
-          }
-
-          setNoButtonX(newX)
-          setNoButtonY(newY)
+          setNoButtonX(noButtonX + moveX)
+          setNoButtonY(noButtonY + moveY)
         }
       }
 
