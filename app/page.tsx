@@ -12,6 +12,51 @@ const valentineImages = [
 
 const playfulTexts = ['are you sure?', '>:(', 'no u', 'come on... 💕', 'pretty please?']
 
+interface Heart {
+  id: number
+  x: number
+  y: number
+  vx: number
+  vy: number
+  opacity: number
+  scale: number
+}
+
+const FloatingHearts = ({ hearts }: { hearts: Heart[] }) => {
+  return (
+    <div className="fixed inset-0 pointer-events-none">
+      {hearts.map((heart) => (
+        <div
+          key={heart.id}
+          style={{
+            position: 'fixed',
+            left: `${heart.x}px`,
+            top: `${heart.y}px`,
+            opacity: heart.opacity,
+            transform: `scale(${heart.scale})`,
+            transition: 'all 0.05s linear',
+          }}
+          className="text-pink-500"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+          </svg>
+        </div>
+      ))}
+    </div>
+  )
+}
+
 export default function Page() {
   const [currentImageIndex, setCurrentImageIndex] = useState(0)
   const [mouseX, setMouseX] = useState(0)
@@ -24,8 +69,12 @@ export default function Page() {
   const [isMobile, setIsMobile] = useState(false)
   const [noClickCount, setNoClickCount] = useState(0)
   const [answered, setAnswered] = useState(false)
+  const [hearts, setHearts] = useState<Heart[]>([])
+  const [lastHeartTime, setLastHeartTime] = useState(0)
   const noButtonRef = useRef<HTMLButtonElement>(null)
   const containerRef = useRef<HTMLDivElement>(null)
+  const yesButtonRef = useRef<HTMLButtonElement>(null)
+  const heartIdRef = useRef(0)
 
   // Image rotation effect
   useEffect(() => {
@@ -44,6 +93,38 @@ export default function Page() {
     return () => window.removeEventListener('resize', handleResize)
   }, [])
 
+  // Heart animation loop
+  useEffect(() => {
+    const animationInterval = setInterval(() => {
+      setHearts((prevHearts) => {
+        return prevHearts
+          .map((heart) => ({
+            ...heart,
+            y: heart.y - heart.vy,
+            x: heart.x + heart.vx,
+            vy: heart.vy + 0.1,
+            opacity: heart.opacity - 0.02,
+            scale: heart.scale + 0.01,
+          }))
+          .filter((heart) => heart.opacity > 0)
+      })
+    }, 30)
+    return () => clearInterval(animationInterval)
+  }, [])
+
+  const createHeart = (x: number, y: number) => {
+    const newHeart: Heart = {
+      id: heartIdRef.current++,
+      x,
+      y,
+      vx: (Math.random() - 0.5) * 2,
+      vy: Math.random() * 2 + 1,
+      opacity: 1,
+      scale: 1,
+    }
+    setHearts((prev) => [...prev, newHeart])
+  }
+
   // Mouse move tracking for desktop
   useEffect(() => {
     if (isMobile) return
@@ -51,6 +132,12 @@ export default function Page() {
     const handleMouseMove = (e: MouseEvent) => {
       setMouseX(e.clientX)
       setMouseY(e.clientY)
+
+      const now = Date.now()
+      if (now - lastHeartTime > 30) {
+        createHeart(e.clientX, e.clientY)
+        setLastHeartTime(now)
+      }
 
       // Make no button run away
       if (noButtonRef.current) {
@@ -97,6 +184,19 @@ export default function Page() {
     if (isMobile) {
       setNoClickCount((prev) => prev + 1)
       setYesScale(1.5 + noClickCount * 0.5)
+
+      // Create hearts from yes button on mobile
+      if (yesButtonRef.current) {
+        const rect = yesButtonRef.current.getBoundingClientRect()
+        const centerX = rect.left + rect.width / 2
+        const centerY = rect.top + rect.height / 2
+
+        for (let i = 0; i < 5; i++) {
+          setTimeout(() => {
+            createHeart(centerX, centerY)
+          }, i * 50)
+        }
+      }
     } else {
       setPlayfulText(playfulTexts[textIndex])
       setTextIndex((prev) => (prev + 1) % playfulTexts.length)
@@ -136,6 +236,7 @@ export default function Page() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-purple-950 via-pink-900 to-rose-800 flex flex-col items-center justify-center p-4 md:p-8">
+      <FloatingHearts hearts={hearts} />
       <style>{`
         @keyframes float {
           0%, 100% { transform: translateY(0px); }
@@ -200,6 +301,7 @@ export default function Page() {
         <div className="flex flex-col md:flex-row gap-6 md:gap-8 items-center justify-center w-full relative h-32 md:h-24">
           {/* Yes Button */}
           <button
+            ref={yesButtonRef}
             onClick={handleYesClick}
             style={{ transform: `scale(${yesScale})` }}
             className="px-8 md:px-12 py-3 md:py-4 bg-gradient-to-r from-pink-400 to-rose-400 hover:from-pink-500 hover:to-rose-500 text-white font-bold text-lg md:text-2xl rounded-full shadow-lg hover:shadow-2xl transition-all duration-200 cursor-pointer transform hover:scale-105 z-10"
