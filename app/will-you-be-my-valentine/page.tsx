@@ -10,6 +10,11 @@ interface ScrapbookImage {
   y: number
   rotation: number
   scale: number
+  accessory?: {
+    src: string
+    isFalling?: boolean
+    isAppearing?: boolean
+  }
 }
 
 interface Sticker {
