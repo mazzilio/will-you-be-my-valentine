@@ -110,8 +110,8 @@ export default function ValentinePage() {
         const scrapbookImages: ScrapbookImage[] = parsed.map((src: string, index: number) => ({
           id: `img-${index}`,
           src,
-          x: 20 + (index % 3) * 120,
-          y: 30 + Math.floor(index / 3) * 140,
+          x: 40 + (index % 3) * 200,
+          y: 50 + Math.floor(index / 3) * 220,
           rotation: (Math.random() - 0.5) * 20,
           scale: 0.7 + Math.random() * 0.2,
         }))
