@@ -13,11 +13,11 @@ interface ScrapbookImage {
 }
 
 const initialImages: ScrapbookImage[] = [
-  { id: '1', src: 'https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=300&h=300&fit=crop', x: 20, y: 30, rotation: -8, scale: 0.8, color: 'bg-rose-100' },
-  { id: '2', src: 'https://images.unsplash.com/photo-1516062423079-7ca13cdc7f5a?w=300&h=300&fit=crop', x: 200, y: 50, rotation: 5, scale: 0.7, color: 'bg-green-100' },
-  { id: '3', src: 'https://images.unsplash.com/photo-1518764222651-44a8bd0df309?w=300&h=300&fit=crop', x: 100, y: 180, rotation: -12, scale: 0.75, color: 'bg-blue-100' },
-  { id: '4', src: 'https://images.unsplash.com/photo-1523889052226-36bda360fada?w=300&h=300&fit=crop', x: 250, y: 150, rotation: 8, scale: 0.65, color: 'bg-amber-100' },
-  { id: '5', src: 'https://images.unsplash.com/photo-1508748593623-7fc7a38a0c45?w=300&h=300&fit=crop', x: 80, y: 280, rotation: -5, scale: 0.8, color: 'bg-pink-100' },
+  { id: '1', src: 'https://via.placeholder.com/280x280/FFB6C1/ffffff?text=Cute+Memory+1', x: 20, y: 30, rotation: -8, scale: 0.8, color: 'bg-rose-100' },
+  { id: '2', src: 'https://via.placeholder.com/280x280/98FF98/ffffff?text=Cute+Memory+2', x: 200, y: 50, rotation: 5, scale: 0.7, color: 'bg-green-100' },
+  { id: '3', src: 'https://via.placeholder.com/280x280/ADD8E6/ffffff?text=Cute+Memory+3', x: 100, y: 180, rotation: -12, scale: 0.75, color: 'bg-blue-100' },
+  { id: '4', src: 'https://via.placeholder.com/280x280/FFDAB9/ffffff?text=Cute+Memory+4', x: 250, y: 150, rotation: 8, scale: 0.65, color: 'bg-amber-100' },
+  { id: '5', src: 'https://via.placeholder.com/280x280/FFD1DC/ffffff?text=Cute+Memory+5', x: 80, y: 280, rotation: -5, scale: 0.8, color: 'bg-pink-100' },
 ]
 
 const playfulTexts = ['are you sure?', '>:(', 'no u', 'come on... 💕', 'pretty please?']
@@ -46,14 +46,14 @@ const FloatingHearts = ({ hearts }: { hearts: Heart[] }) => {
             transform: `scale(${heart.scale})`,
             transition: 'all 0.05s linear',
           }}
-          className="text-pink-500"
+          className="text-pink-400"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width="20"
             height="20"
             viewBox="0 0 24 24"
-            fill="currentColor"
+            fill="none"
             stroke="currentColor"
             strokeWidth="2"
             strokeLinecap="round"
@@ -138,13 +138,13 @@ export default function Page() {
             ...heart,
             y: heart.y - heart.vy,
             x: heart.x + heart.vx,
-            vy: heart.vy + 0.1,
-            opacity: heart.opacity - 0.02,
-            scale: heart.scale + 0.01,
+            vy: heart.vy + 0.03,
+            opacity: heart.opacity - 0.012,
+            scale: heart.scale + 0.004,
           }))
           .filter((heart) => heart.opacity > 0)
       })
-    }, 30)
+    }, 50)
     return () => clearInterval(animationInterval)
   }, [])
 
@@ -153,8 +153,8 @@ export default function Page() {
       id: heartIdRef.current++,
       x,
       y,
-      vx: (Math.random() - 0.5) * 2,
-      vy: Math.random() * 2 + 1,
+      vx: (Math.random() - 0.5) * 0.8,
+      vy: Math.random() * 0.8 + 0.3,
       opacity: 1,
       scale: 1,
     }
@@ -282,6 +282,8 @@ export default function Page() {
       <div className="absolute top-1/3 right-10 opacity-15 text-green-300 text-4xl">🌿</div>
       
       <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&display=swap');
+
         @keyframes float {
           0%, 100% { transform: translateY(0px); }
           50% { transform: translateY(-20px); }
@@ -293,11 +295,23 @@ export default function Page() {
           50% { transform: scale(1); }
         }
 
-        @keyframes wiggle {
-          0%, 100% { transform: rotate(0deg) translateY(0px); }
-          25% { transform: rotate(1deg) translateY(-2px); }
-          50% { transform: rotate(-1deg) translateY(-4px); }
-          75% { transform: rotate(0.5deg) translateY(-2px); }
+        @keyframes typewriter {
+          0% { 
+            width: 0;
+            opacity: 0;
+          }
+          10% {
+            opacity: 1;
+          }
+          100% { 
+            width: 100%;
+            opacity: 1;
+          }
+        }
+
+        @keyframes blink {
+          0%, 49% { opacity: 1; }
+          50%, 100% { opacity: 0; }
         }
         
         .animate-float {
@@ -308,14 +322,47 @@ export default function Page() {
           animation: heartbeat 1.5s ease-in-out infinite;
         }
 
-        .animate-wiggle {
-          animation: wiggle 2s ease-in-out infinite;
+        .written-text {
+          font-family: 'Caveat', cursive;
+          font-size: 3.5rem;
+          font-weight: 700;
+          color: #dc2626;
+          position: relative;
+          display: inline-block;
+          white-space: nowrap;
+          overflow: hidden;
+          animation: typewriter 3s steps(30, end) forwards;
         }
 
-        .scrapbook-image {
-          filter: drop-shadow(2px 4px 6px rgba(0, 0, 0, 0.1));
-          border: 3px solid white;
-          background: white;
+        .written-text::after {
+          content: '';
+          position: absolute;
+          right: 0;
+          top: 0;
+          bottom: 0;
+          width: 2px;
+          background-color: #dc2626;
+          animation: blink 1s step-end infinite;
+          animation-delay: 3s;
+        }
+
+        .scrapbook-button {
+          position: relative;
+          transform-origin: center;
+          font-family: 'Caveat', cursive;
+          letter-spacing: 0.5px;
+        }
+
+        .scrapbook-button::before {
+          content: '';
+          position: absolute;
+          inset: -2px;
+          background: inherit;
+          border: inherit;
+          border-radius: inherit;
+          opacity: 0.1;
+          transform: rotate(1deg);
+          z-index: -1;
         }
       `}</style>
 
@@ -326,7 +373,8 @@ export default function Page() {
         {/* Scrapbook Image Grid - Draggable */}
         <div
           ref={imagesContainerRef}
-          className="relative w-full max-w-4xl h-96 md:h-[32rem] mb-12 bg-gradient-to-br from-green-100 to-amber-100 rounded-2xl p-6 border-4 border-dashed border-green-300 cursor-grab active:cursor-grabbing"
+          className="relative w-full max-w-4xl h-96 md:h-[32rem] mb-12 bg-amber-50 rounded-lg p-8 cursor-grab active:cursor-grabbing shadow-2xl"
+          style={{ boxShadow: '0 10px 30px rgba(0,0,0,0.15), inset 0 1px 0 rgba(255,255,255,0.6)' }}
         >
           {images.map((image) => (
             <div
@@ -337,26 +385,32 @@ export default function Page() {
                 position: 'absolute',
                 cursor: draggedImageId === image.id ? 'grabbing' : 'grab',
               }}
-              className={`scrapbook-image h-40 md:h-48 w-40 md:w-48 overflow-hidden rounded-xl ${image.color} border-4 border-white shadow-lg hover:shadow-xl transition-shadow select-none`}
+              className="select-none"
             >
-              <img
-                src={image.src}
-                alt={`Memory ${image.id}`}
-                className="w-full h-full object-cover"
-                draggable={false}
-              />
+              {/* Polaroid Frame */}
+              <div className="w-40 md:w-48 bg-white rounded-sm shadow-lg hover:shadow-xl transition-shadow" style={{ padding: '8px 8px 40px 8px' }}>
+                <div className="w-full h-32 md:h-40 overflow-hidden">
+                  <img
+                    src={image.src}
+                    alt={`Memory ${image.id}`}
+                    className="w-full h-full object-cover"
+                    draggable={false}
+                  />
+                </div>
+                {/* Polaroid label area */}
+                <div className="mt-3 px-2 text-center">
+                  <p className="text-xs text-gray-400 font-semibold">Memory {image.id}</p>
+                </div>
+              </div>
             </div>
           ))}
 
-          {/* Masking tape decorations */}
-          <div className="absolute top-2 left-10 w-20 h-4 bg-yellow-200 opacity-40 transform -rotate-12 pointer-events-none" />
-          <div className="absolute top-16 right-8 w-24 h-4 bg-pink-200 opacity-40 transform rotate-6 pointer-events-none" />
-          <div className="absolute bottom-4 left-1/3 w-20 h-4 bg-blue-200 opacity-40 transform -rotate-3 pointer-events-none" />
+
         </div>
 
         {/* Main Question - Below Images */}
         <div className="text-center space-y-4 md:space-y-6 w-full max-w-2xl">
-          <h1 className="text-4xl md:text-5xl font-bold text-red-600 animate-float" style={{ textShadow: '2px 2px 0px rgba(0,0,0,0.08)' }}>
+          <h1 className="written-text animate-float">
             Will you be my Valentine?
           </h1>
 
@@ -380,7 +434,7 @@ export default function Page() {
             ref={yesButtonRef}
             onClick={handleYesClick}
             style={{ transform: `scale(${yesScale})` }}
-            className="px-8 md:px-12 py-3 md:py-4 bg-gradient-to-r from-red-400 to-pink-400 hover:from-red-500 hover:to-pink-500 text-white font-bold text-lg md:text-2xl rounded-full shadow-lg hover:shadow-2xl transition-all duration-200 cursor-pointer hover:scale-105 z-10 border-3 border-red-500"
+            className="scrapbook-button px-8 md:px-12 py-3 md:py-4 bg-red-400 hover:bg-red-500 text-white font-bold text-lg md:text-2xl rounded-lg shadow-lg hover:shadow-2xl transition-all duration-200 cursor-pointer hover:scale-105 z-10 border-3 border-red-600"
           >
             Yes 💕
           </button>
@@ -390,7 +444,7 @@ export default function Page() {
             <button
               ref={noButtonRef}
               onClick={handleNoClick}
-              className="px-6 md:px-10 py-2 md:py-3 bg-blue-400 hover:bg-blue-500 text-white font-bold text-lg md:text-xl rounded-full shadow-lg hover:shadow-xl transition-all duration-150 cursor-pointer border-3 border-blue-500"
+              className="scrapbook-button px-6 md:px-10 py-2 md:py-3 bg-blue-400 hover:bg-blue-500 text-white font-bold text-lg md:text-xl rounded-lg shadow-lg hover:shadow-xl transition-all duration-150 cursor-pointer border-3 border-blue-600"
             >
               No
             </button>
@@ -401,7 +455,7 @@ export default function Page() {
               style={{
                 transform: `translate(${noButtonX}px, ${noButtonY}px)`,
               }}
-              className="fixed px-6 md:px-10 py-2 md:py-3 bg-blue-400 hover:bg-blue-500 text-white font-bold text-lg md:text-xl rounded-full shadow-lg hover:shadow-xl transition-all duration-150 cursor-pointer border-3 border-blue-500"
+              className="scrapbook-button fixed px-6 md:px-10 py-2 md:py-3 bg-blue-400 hover:bg-blue-500 text-white font-bold text-lg md:text-xl rounded-lg shadow-lg hover:shadow-xl transition-all duration-150 cursor-pointer border-3 border-blue-600"
             >
               No
             </button>
