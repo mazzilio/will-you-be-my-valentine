@@ -389,7 +389,24 @@ export default function WoohooPage() {
 								<div className='w-4 h-4 rounded-full bg-[#f9e65c] border-2 border-[#c7b749]' />
 								<div className='w-4 h-4 rounded-full bg-[#5cdb5c] border-2 border-[#49af49]' />
 							</div>
-							<h2 className='text-sm md:text-lg font-mono tracking-widest text-[#2d1f3d] flex-1 text-center -ml-6 md:-ml-8'>
+							<h2
+								className={`
+									text-xs md:text-lg font-mono tracking-widest text-[#2d1f3d] flex-1 text-center
+									${/* Use margin utilities so it doesn't go beyond container on mobile */ ''}
+									ml-0 mr-0
+									${/* keep negative margin for larger screens only */ ''}
+									-sm:ml-0 sm:mr-0
+									-md:-ml-8 -ml-6
+									overflow-hidden text-ellipsis whitespace-nowrap
+									max-w-full
+								`}
+								style={{
+									maxWidth: '100%',
+									overflow: 'hidden',
+									textOverflow: 'ellipsis',
+									whiteSpace: 'nowrap',
+								}}
+							>
 								pick a valentines message to send back :)
 							</h2>
 						</div>
