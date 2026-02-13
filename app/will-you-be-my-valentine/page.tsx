@@ -734,7 +734,7 @@ export default function ValentinePage() {
                   <img
                     src="/images/letter.png"
                     alt="Letter"
-                    className="w-20 h-20 object-contain animate-float"
+                    className="w-40 h-40 object-contain animate-float"
                     draggable={false}
                   />
                 </div>
