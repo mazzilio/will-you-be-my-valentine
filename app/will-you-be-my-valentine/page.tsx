@@ -273,8 +273,26 @@ export default function ValentinePage() {
           const moveX = Math.cos(angle) * pushDistance
           const moveY = Math.sin(angle) * pushDistance
 
-          setNoButtonX(noButtonX + moveX)
-          setNoButtonY(noButtonY + moveY)
+          // Calculate new position with boundary constraints
+          const newX = noButtonX + moveX
+          const newY = noButtonY + moveY
+          
+          // Get button dimensions for boundary checking
+          const buttonWidth = buttonRect.width
+          const buttonHeight = buttonRect.height
+          const margin = 20 // Keep button 20px away from edges
+          
+          // Constrain to viewport bounds
+          const maxX = window.innerWidth - buttonCenterX - buttonWidth / 2 - margin
+          const minX = -buttonCenterX + buttonWidth / 2 + margin
+          const maxY = window.innerHeight - buttonCenterY - buttonHeight / 2 - margin
+          const minY = -buttonCenterY + buttonHeight / 2 + margin
+          
+          const constrainedX = Math.max(minX, Math.min(maxX, newX))
+          const constrainedY = Math.max(minY, Math.min(maxY, newY))
+
+          setNoButtonX(constrainedX)
+          setNoButtonY(constrainedY)
         }
       }
 
