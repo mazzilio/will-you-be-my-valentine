@@ -213,9 +213,9 @@ export default function ValentinePage() {
 					: Math.min(3, images.length);
 			const polaroidW = isNarrow ? 56 : 160;
 			const polaroidH = isNarrow ? 72 : 220;
-			// Overlapping spacing on both mobile and desktop so polaroids sit closer and fit on screen
-			const gapX = isNarrow ? polaroidW - 16 : polaroidW - 36;
-			const gapY = isNarrow ? polaroidH - 20 : polaroidH - 48;
+			// Mobile: tight overlapping cluster. Desktop: overlapping spacing.
+			const gapX = isNarrow ? polaroidW - 32 : polaroidW - 36;
+			const gapY = isNarrow ? polaroidH - 36 : polaroidH - 48;
 			const edgePad = isNarrow ? 8 : 24;
 			const startX =
 				rect.width / 2 - ((cols - 1) / 2) * gapX - polaroidW / 2;
@@ -456,6 +456,14 @@ export default function ValentinePage() {
 			}, 500);
 		}
 	}, [imagesMoved, stickersAdded, showAlert, answered]);
+
+	// Show alert after 20 seconds if user hasn't interacted with images/stickers
+	useEffect(() => {
+		const timer = setTimeout(() => {
+			setShowAlert(true);
+		}, 20000);
+		return () => clearTimeout(timer);
+	}, []);
 
 	// Mouse move tracking for desktop
 	useEffect(() => {
@@ -1126,17 +1134,17 @@ export default function ValentinePage() {
 			{/* Main Content */}
 			<div className='flex-1 flex flex-col items-center justify-center w-full min-h-screen p-4 gap-6 relative z-10 bg-transparent'>
 				{/* Instructional Text */}
-				{!showAlert && !answered && (
-					<div className='text-center mb-4 animate-fade-in'>
-						<p className='reenie-beanie-regular text-lg md:text-2xl tracking-wide text-[#6b6b6b] mb-2'>
-							Decorate your board!
-						</p>
-						<p className='reenie-beanie-regular text-sm md:text-base text-[#a8a8a8]'>
-							Drag stickers and move polaroids to create your
-							scrapbook
-						</p>
-					</div>
-				)}
+				{/* {!showAlert && !answered && ( */}
+				<div className='text-center mb-4 animate-fade-in'>
+					<p className='reenie-beanie-regular text-5xl md:text-9xl tracking-wide mb-2'>
+						Decorate your board!
+					</p>
+					<p className='reenie-beanie-regular text-2xl md:text-4xl font-bold'>
+						Drag stickers and move polaroids to create your
+						scrapbook
+					</p>
+				</div>
+				{/*  )} */}
 
 				{/* Alert Dialog - Positioned above corkboard */}
 				{showAlert && !answered && (
@@ -1380,10 +1388,7 @@ export default function ValentinePage() {
 					}}
 				>
 					<div className='flex gap-2 overflow-x-auto pb-2'>
-						<p
-							className='text-sm font-bold text-rose-600 whitespace-nowrap flex items-center'
-							style={{ fontFamily: 'Caveat, cursive' }}
-						>
+						<p className='reenie-beanie-regular text-sm font-bold text-rose-600 whitespace-nowrap flex items-center'>
 							Tap sticker!
 						</p>
 						{placeholderStickers.map((stickerOption, index) => (

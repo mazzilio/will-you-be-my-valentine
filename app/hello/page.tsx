@@ -633,7 +633,10 @@ export default function HelloPage() {
 			`}</style>
 			<div className='max-w-3xl w-full text-center space-y-8 relative z-10'>
 				{/* Cat with flowers at top of page - floats with hearts */}
-				<div ref={catRef} className='flex justify-center cat-float'>
+				<div
+					ref={catRef}
+					className='flex justify-center cat-float h-48 md:h-72'
+				>
 					<img
 						src='/memes/catholdingflower.png'
 						alt=''
