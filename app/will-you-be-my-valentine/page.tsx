@@ -1128,10 +1128,10 @@ export default function ValentinePage() {
 				{/* Instructional Text */}
 				{!showAlert && !answered && (
 					<div className='text-center mb-4 animate-fade-in'>
-						<p className='text-lg md:text-2xl font-mono tracking-wide text-[#6b6b6b] mb-2'>
+						<p className='reenie-beanie-regular text-lg md:text-2xl tracking-wide text-[#6b6b6b] mb-2'>
 							Decorate your board!
 						</p>
-						<p className='text-sm md:text-base font-mono text-[#a8a8a8]'>
+						<p className='reenie-beanie-regular text-sm md:text-base text-[#a8a8a8]'>
 							Drag stickers and move polaroids to create your
 							scrapbook
 						</p>
@@ -1341,7 +1341,7 @@ export default function ValentinePage() {
 						'repeating-linear-gradient(0deg, transparent, transparent 30px, rgba(200,200,200,0.1) 30px, rgba(200,200,200,0.1) 31px)',
 				}}
 			>
-				<p className='text-lg font-bold text-rose-600 text-center transform -rotate-1'>
+				<p className='reenie-beanie-regular text-lg font-bold text-rose-600 text-center transform -rotate-1'>
 					Stickers!
 				</p>
 				<div className='border-t-2 border-dashed border-rose-300 pt-2' />
