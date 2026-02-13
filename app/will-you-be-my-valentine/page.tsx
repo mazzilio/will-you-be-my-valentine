@@ -122,12 +122,17 @@ export default function ValentinePage() {
   const [lastHeartTime, setLastHeartTime] = useState(0)
   const [showAlert, setShowAlert] = useState(false)
   const [imagesMoved, setImagesMoved] = useState(0)
+  const [stickersAdded, setStickersAdded] = useState(0)
+  const [alertPosition, setAlertPosition] = useState({ x: 0, y: 0 })
+  const [isDraggingAlert, setIsDraggingAlert] = useState(false)
+  const [alertDragOffset, setAlertDragOffset] = useState({ x: 0, y: 0 })
   const noButtonRef = useRef<HTMLButtonElement>(null)
   const yesButtonRef = useRef<HTMLButtonElement>(null)
   const heartIdRef = useRef(0)
   const imagesContainerRef = useRef<HTMLDivElement>(null)
   const positionsAdjustedRef = useRef(false)
   const stickerCountRef = useRef(0)
+  const alertRef = useRef<HTMLDivElement>(null)
 
   // Load images from localStorage
   useEffect(() => {
@@ -301,7 +306,29 @@ export default function ValentinePage() {
     }
   }
 
+  // Handle alert dragging
+  const handleAlertMouseDown = (e: React.MouseEvent) => {
+    if ((e.target as HTMLElement).closest('button')) return
+    e.preventDefault()
+    setIsDraggingAlert(true)
+    if (alertRef.current) {
+      const rect = alertRef.current.getBoundingClientRect()
+      setAlertDragOffset({
+        x: e.clientX - rect.left,
+        y: e.clientY - rect.top,
+      })
+    }
+  }
+
   const handleMouseMove = (e: React.MouseEvent) => {
+    if (isDraggingAlert && imagesContainerRef.current) {
+      const container = imagesContainerRef.current.getBoundingClientRect()
+      setAlertPosition({
+        x: e.clientX - container.left - alertDragOffset.x,
+        y: e.clientY - container.top - alertDragOffset.y,
+      })
+    }
+
     if (draggedImageId && imagesContainerRef.current && !answered) {
       const container = imagesContainerRef.current.getBoundingClientRect()
       setImages(images.map(img =>
@@ -344,16 +371,18 @@ export default function ValentinePage() {
     
     setDraggedImageId(null)
     setDraggedStickerId(null)
+    setIsDraggingAlert(false)
   }
   
-  // Show alert after user has moved 3 images
+  // Show alert after user has moved 3 images or added 3 stickers
   useEffect(() => {
-    if (imagesMoved >= 3 && !showAlert && !answered) {
+    const totalInteractions = imagesMoved + stickersAdded
+    if (totalInteractions >= 3 && !showAlert && !answered) {
       setTimeout(() => {
         setShowAlert(true)
       }, 500)
     }
-  }, [imagesMoved, showAlert, answered])
+  }, [imagesMoved, stickersAdded, showAlert, answered])
 
   // Mouse move tracking for desktop
   useEffect(() => {
@@ -735,106 +764,87 @@ export default function ValentinePage() {
           
           {/* Alert Dialog - Positioned on corkboard */}
           {showAlert && !answered && (
-            <div className="absolute inset-0 flex items-center justify-center z-50 pointer-events-none">
-              <div className="w-full max-w-md mx-4 bg-[#f5f0e8] border-4 border-[#a8a8a8] rounded-sm shadow-2xl p-4 md:p-6 pointer-events-auto animate-scale-in">
-                {/* Alert Header */}
-                <div className="text-center mb-4">
-                  <h2 className="text-2xl md:text-3xl font-mono tracking-widest text-[#ffc0cb]">
-                    Alert
-                  </h2>
+            <div 
+              ref={alertRef}
+              onMouseDown={handleAlertMouseDown}
+              className="absolute z-50 bg-[#f5f0e8] border-4 border-[#a8a8a8] rounded-sm shadow-2xl animate-scale-in cursor-move"
+              style={{
+                width: '280px',
+                left: alertPosition.x || '50%',
+                top: alertPosition.y || '50%',
+                transform: alertPosition.x ? 'none' : 'translate(-50%, -50%)',
+              }}
+            >
+              {/* Alert Header */}
+              <div className="text-center py-2 px-3 border-b-2 border-[#a8a8a8]">
+                <h2 className="text-xl font-mono tracking-widest text-[#ffc0cb]">
+                  Alert
+                </h2>
+              </div>
+
+              {/* Inner Content Box */}
+              <div className="bg-white border-2 border-[#a8a8a8] rounded-sm p-3 m-2">
+                {/* Letter Image */}
+                <div className="flex justify-center mb-3">
+                  <img 
+                    src="/images/letter.png" 
+                    alt="Letter" 
+                    className="w-16 h-16 object-contain animate-float"
+                    draggable={false}
+                  />
                 </div>
 
-                {/* Inner Content Box */}
-                <div className="bg-white border-2 border-[#a8a8a8] rounded-sm p-4 md:p-6">
-                  {/* Envelope Icon */}
-                  <div className="flex justify-center mb-4">
-                    <svg 
-                      width="80" 
-                      height="64" 
-                      viewBox="0 0 100 80" 
-                      className="animate-float"
-                    >
-                      <rect 
-                        x="5" 
-                        y="15" 
-                        width="90" 
-                        height="60" 
-                        rx="8" 
-                        fill="#ffc0cb" 
-                        stroke="#ffb0c0" 
-                        strokeWidth="2"
-                      />
-                      <path 
-                        d="M 5 15 L 50 50 L 95 15" 
-                        fill="none" 
-                        stroke="white" 
-                        strokeWidth="3" 
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                      <path 
-                        d="M 5 15 L 50 50 L 95 15" 
-                        fill="none" 
-                        stroke="#ffb0c0" 
-                        strokeWidth="2" 
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </div>
+                {/* Question Text */}
+                <p className="text-center text-sm font-mono tracking-wide text-[#b8b8b8] mb-3">
+                  read your message?
+                </p>
 
-                  {/* Question Text */}
-                  <p className="text-center text-lg md:text-xl font-mono tracking-wide text-[#b8b8b8] mb-6">
-                    read your message?
+                {/* Playful Text */}
+                {playfulText && (
+                  <p className="text-center text-xs text-[#ffc0cb] font-mono animate-heartbeat mb-2">
+                    {playfulText}
+                    </p>
+                  )}
+                {!playfulText && isMobile && noClickCount > 0 && (
+                  <p className="text-center text-xs text-[#ffc0cb] font-mono mb-2">
+                    Come on, you know you want to...
                   </p>
+                )}
 
-                  {/* Playful Text */}
-                  {playfulText && (
-                    <p className="text-center text-sm md:text-base text-[#ffc0cb] font-mono animate-heartbeat mb-4">
-                      {playfulText}
-                    </p>
-                  )}
-                  {!playfulText && isMobile && noClickCount > 0 && (
-                    <p className="text-center text-sm md:text-base text-[#ffc0cb] font-mono mb-4">
-                      Come on, you know you want to...
-                    </p>
-                  )}
+                {/* Buttons */}
+                <div className="flex flex-row gap-2 items-center justify-center w-full">
+                  {/* YES Button */}
+                  <button
+                    ref={yesButtonRef as any}
+                    onClick={handleYesClick}
+                    style={{ transform: `scale(${yesScale})` }}
+                    className="scrapbook-button px-4 py-2 bg-[#f5f0e8] text-[#b8b8b8] text-sm font-mono tracking-widest hover:bg-[#ebe6de] transition-all duration-200 border-2 border-[#d8d8d8] rounded-sm shadow-md hover:shadow-lg"
+                  >
+                    YES
+                  </button>
 
-                  {/* Buttons */}
-                  <div className="flex flex-row gap-3 items-center justify-center w-full">
-                    {/* YES Button */}
+                  {/* NO Button */}
+                  {isMobile ? (
                     <button
-                      ref={yesButtonRef as any}
-                      onClick={handleYesClick}
-                      style={{ transform: `scale(${yesScale})` }}
-                      className="scrapbook-button px-6 py-3 md:px-8 md:py-4 bg-[#f5f0e8] text-[#b8b8b8] text-lg md:text-xl font-mono tracking-widest hover:bg-[#ebe6de] transition-all duration-200 border-2 border-[#d8d8d8] rounded-sm shadow-md hover:shadow-lg"
+                      ref={noButtonRef as any}
+                      onClick={handleNoClick}
+                      className="scrapbook-button px-4 py-2 bg-[#ffc0cb] text-[#b8b8b8] text-sm font-mono tracking-widest hover:bg-[#ffb0bb] transition-all duration-200 border-2 border-[#ffb0c0] rounded-sm shadow-md hover:shadow-lg"
                     >
-                      YES
+                      NO
                     </button>
-
-                    {/* NO Button */}
-                    {isMobile ? (
-                      <button
-                        ref={noButtonRef as any}
-                        onClick={handleNoClick}
-                        className="scrapbook-button px-6 py-3 md:px-8 md:py-4 bg-[#ffc0cb] text-[#b8b8b8] text-lg md:text-xl font-mono tracking-widest hover:bg-[#ffb0bb] transition-all duration-200 border-2 border-[#ffb0c0] rounded-sm shadow-md hover:shadow-lg"
-                      >
-                        NO
-                      </button>
-                    ) : (
-                      <button
-                        ref={noButtonRef as any}
-                        onClick={handleNoClick}
-                        style={{
-                          position: 'relative',
-                          transform: `translate(${noButtonX}px, ${noButtonY}px)`,
-                        }}
-                        className="scrapbook-button px-6 py-3 md:px-8 md:py-4 bg-[#ffc0cb] text-[#b8b8b8] text-lg md:text-xl font-mono tracking-widest hover:bg-[#ffb0bb] transition-all duration-200 border-2 border-[#ffb0c0] rounded-sm shadow-md hover:shadow-lg"
-                      >
-                        NO
-                      </button>
-                    )}
-                  </div>
+                  ) : (
+                    <button
+                      ref={noButtonRef as any}
+                      onClick={handleNoClick}
+                      style={{
+                        position: 'relative',
+                        transform: `translate(${noButtonX}px, ${noButtonY}px)`,
+                      }}
+                      className="scrapbook-button px-4 py-2 bg-[#ffc0cb] text-[#b8b8b8] text-sm font-mono tracking-widest hover:bg-[#ffb0bb] transition-all duration-200 border-2 border-[#ffb0c0] rounded-sm shadow-md hover:shadow-lg"
+                    >
+                      NO
+                    </button>
+                  )}
                 </div>
               </div>
             </div>
