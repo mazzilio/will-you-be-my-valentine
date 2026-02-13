@@ -10,6 +10,7 @@ interface ScrapbookImage {
 	y: number;
 	rotation: number;
 	scale: number;
+	emoji?: string;
 	accessory?: {
 		src: string;
 		isFalling?: boolean;
@@ -79,6 +80,35 @@ const accessories = [
 const getRandomAccessory = () => {
 	return accessories[Math.floor(Math.random() * accessories.length)];
 };
+
+const POLAROID_EMOJIS = [
+	'❤️',
+	'💕',
+	'💖',
+	'🌸',
+	'🌷',
+	'🌹',
+	'✨',
+	'🦋',
+	'🍓',
+	'🐱',
+	'😊',
+	'💗',
+	'💝',
+	'🌺',
+	'🩷',
+	'💌',
+	'🥰',
+	'🌼',
+	'🫶',
+	'💐',
+	'⭐',
+	'🐰',
+	'🧁',
+	'🎀',
+];
+const getRandomEmoji = () =>
+	POLAROID_EMOJIS[Math.floor(Math.random() * POLAROID_EMOJIS.length)];
 
 const FloatingHearts = ({ hearts }: { hearts: Heart[] }) => {
 	return (
@@ -169,13 +199,14 @@ export default function ValentinePage() {
 
 				setImages(scrapbookImages);
 
-				// Initialize random values and accessories after mount (client-side only)
+				// Initialize random values, accessories, and emoji after mount (client-side only)
 				setTimeout(() => {
 					setImages((prevImages) =>
 						prevImages.map((img) => ({
 							...img,
 							rotation: (Math.random() - 0.5) * 20,
 							scale: 0.7 + Math.random() * 0.2,
+							emoji: getRandomEmoji(),
 							accessory: {
 								src: getRandomAccessory(),
 								isFalling: false,
@@ -213,13 +244,13 @@ export default function ValentinePage() {
 					: Math.min(3, images.length);
 			const polaroidW = isNarrow ? 56 : 160;
 			const polaroidH = isNarrow ? 72 : 220;
-			// Mobile: tight overlapping cluster. Desktop: overlapping spacing.
-			const gapX = isNarrow ? polaroidW - 32 : polaroidW - 36;
-			const gapY = isNarrow ? polaroidH - 36 : polaroidH - 48;
-			const edgePad = isNarrow ? 8 : 24;
+			// Mobile: spread out so not piled. Desktop: overlapping spacing.
+			const gapX = isNarrow ? polaroidW + 36 : polaroidW - 26;
+			const gapY = isNarrow ? polaroidH - 20 : polaroidH - 28;
+			const edgePad = isNarrow ? 10 : 24;
 			const startX =
 				rect.width / 2 - ((cols - 1) / 2) * gapX - polaroidW / 2;
-			const startY = rect.height * (isNarrow ? 0.18 : 0.14);
+			const startY = rect.height * (isNarrow ? 0.1 : 0.14);
 
 			// Only grow board height on desktop with many images; mobile stays inside corkboard
 			if (isNarrow) {
@@ -739,7 +770,7 @@ export default function ValentinePage() {
 			<img
 				src='/stickers/flower.png'
 				alt=''
-				className='absolute max-w-[84px] opacity-70 sticker-float z-0 pointer-events-none'
+				className='absolute max-w-[44px] md:max-w-[84px] opacity-70 sticker-float z-0 pointer-events-none'
 				style={
 					{
 						top: '5%',
@@ -753,7 +784,7 @@ export default function ValentinePage() {
 			<img
 				src='/stickers/cats.png'
 				alt=''
-				className='absolute max-w-[96px] opacity-70 sticker-wiggle z-0 pointer-events-none'
+				className='absolute max-w-[44px] md:max-w-[96px] opacity-70 sticker-wiggle z-0 pointer-events-none'
 				style={
 					{
 						top: '12%',
@@ -767,7 +798,7 @@ export default function ValentinePage() {
 			<img
 				src='/stickers/star.png'
 				alt=''
-				className='absolute max-w-[76px] opacity-70 sticker-float z-0 pointer-events-none'
+				className='absolute max-w-[44px] md:max-w-[76px] opacity-70 sticker-float z-0 pointer-events-none'
 				style={
 					{
 						bottom: '15%',
@@ -781,7 +812,7 @@ export default function ValentinePage() {
 			<img
 				src='/stickers/flower1.png'
 				alt=''
-				className='absolute max-w-[92px] opacity-70 sticker-wiggle z-0 pointer-events-none'
+				className='absolute max-w-[44px] md:max-w-[92px] opacity-70 sticker-wiggle z-0 pointer-events-none'
 				style={
 					{
 						bottom: '8%',
@@ -795,7 +826,7 @@ export default function ValentinePage() {
 			<img
 				src='/stickers/cherry.png'
 				alt=''
-				className='absolute max-w-[78px] opacity-70 sticker-float z-0 pointer-events-none'
+				className='absolute max-w-[44px] md:max-w-[78px] opacity-70 sticker-float z-0 pointer-events-none'
 				style={
 					{
 						top: '48%',
@@ -809,7 +840,7 @@ export default function ValentinePage() {
 			<img
 				src='/stickers/strawberry.png'
 				alt=''
-				className='absolute max-w-[86px] opacity-70 sticker-wiggle z-0 pointer-events-none'
+				className='absolute max-w-[44px] md:max-w-[86px] opacity-70 sticker-wiggle z-0 pointer-events-none'
 				style={
 					{
 						top: '25%',
@@ -823,7 +854,7 @@ export default function ValentinePage() {
 			<img
 				src='/stickers/miffy.png'
 				alt=''
-				className='absolute max-w-[88px] opacity-70 sticker-float z-0 pointer-events-none'
+				className='absolute max-w-[44px] md:max-w-[88px] opacity-70 sticker-float z-0 pointer-events-none'
 				style={
 					{
 						bottom: '32%',
@@ -837,7 +868,7 @@ export default function ValentinePage() {
 			<img
 				src='/stickers/star1.png'
 				alt=''
-				className='absolute max-w-[74px] opacity-70 sticker-wiggle z-0 pointer-events-none'
+				className='absolute max-w-[44px] md:max-w-[74px] opacity-70 sticker-wiggle z-0 pointer-events-none'
 				style={
 					{
 						top: '65%',
@@ -851,7 +882,7 @@ export default function ValentinePage() {
 			<img
 				src='/stickers/twig.png'
 				alt=''
-				className='absolute max-w-[70px] opacity-70 sticker-float z-0 pointer-events-none'
+				className='absolute max-w-[44px] md:max-w-[70px] opacity-70 sticker-float z-0 pointer-events-none'
 				style={
 					{
 						top: '38%',
@@ -865,7 +896,7 @@ export default function ValentinePage() {
 			<img
 				src='/stickers/star1.png'
 				alt=''
-				className='absolute max-w-[80px] opacity-70 sticker-wiggle z-0 pointer-events-none'
+				className='absolute max-w-[44px] md:max-w-[80px] opacity-70 sticker-wiggle z-0 pointer-events-none'
 				style={
 					{
 						bottom: '42%',
@@ -879,7 +910,7 @@ export default function ValentinePage() {
 			<img
 				src='/stickers/star.png'
 				alt=''
-				className='absolute max-w-[72px] opacity-70 sticker-float z-0 pointer-events-none'
+				className='absolute max-w-[44px] md:max-w-[72px] opacity-70 sticker-float z-0 pointer-events-none'
 				style={
 					{
 						top: '78%',
@@ -893,7 +924,7 @@ export default function ValentinePage() {
 			<img
 				src='/stickers/star.png'
 				alt=''
-				className='absolute max-w-[72px] opacity-70 sticker-wiggle z-0 pointer-events-none'
+				className='absolute max-w-[44px] md:max-w-[72px] opacity-70 sticker-wiggle z-0 pointer-events-none'
 				style={
 					{
 						bottom: '55%',
@@ -907,7 +938,7 @@ export default function ValentinePage() {
 			<img
 				src='/stickers/flower.png'
 				alt=''
-				className='absolute max-w-[80px] opacity-70 sticker-float z-0 pointer-events-none'
+				className='absolute max-w-[44px] md:max-w-[80px] opacity-70 sticker-float z-0 pointer-events-none'
 				style={
 					{
 						top: '90%',
@@ -921,7 +952,7 @@ export default function ValentinePage() {
 			<img
 				src='/stickers/star.png'
 				alt=''
-				className='absolute max-w-[80px] opacity-70 sticker-wiggle z-0 pointer-events-none'
+				className='absolute max-w-[44px] md:max-w-[80px] opacity-70 sticker-wiggle z-0 pointer-events-none'
 				style={
 					{
 						top: '3%',
@@ -935,7 +966,7 @@ export default function ValentinePage() {
 			<img
 				src='/stickers/cherry.png'
 				alt=''
-				className='absolute max-w-[78px] opacity-70 sticker-float z-0 pointer-events-none'
+				className='absolute max-w-[44px] md:max-w-[78px] opacity-70 sticker-float z-0 pointer-events-none'
 				style={
 					{
 						bottom: '68%',
@@ -951,7 +982,7 @@ export default function ValentinePage() {
 			<img
 				src='/stickers/apple.png'
 				alt=''
-				className='absolute max-w-[84px] opacity-75 sticker-float z-0 pointer-events-none'
+				className='absolute max-w-[44px] md:max-w-[84px] opacity-75 sticker-float z-0 pointer-events-none'
 				style={
 					{
 						left: '12%',
@@ -965,7 +996,7 @@ export default function ValentinePage() {
 			<img
 				src='/stickers/note.png'
 				alt=''
-				className='absolute max-w-[72px] opacity-75 sticker-wiggle z-0 pointer-events-none'
+				className='absolute max-w-[44px] md:max-w-[72px] opacity-75 sticker-wiggle z-0 pointer-events-none'
 				style={
 					{
 						right: '18%',
@@ -979,7 +1010,7 @@ export default function ValentinePage() {
 			<img
 				src='/stickers/ticket.png'
 				alt=''
-				className='absolute max-w-[78px] opacity-75 sticker-float z-0 pointer-events-none'
+				className='absolute max-w-[44px] md:max-w-[78px] opacity-75 sticker-float z-0 pointer-events-none'
 				style={
 					{
 						left: '5%',
@@ -993,7 +1024,7 @@ export default function ValentinePage() {
 			<img
 				src='/stickers/twig.png'
 				alt=''
-				className='absolute max-w-[70px] opacity-75 sticker-wiggle z-0 pointer-events-none'
+				className='absolute max-w-[44px] md:max-w-[70px] opacity-75 sticker-wiggle z-0 pointer-events-none'
 				style={
 					{
 						right: '8%',
@@ -1007,7 +1038,7 @@ export default function ValentinePage() {
 			<img
 				src='/stickers/star1.png'
 				alt=''
-				className='absolute max-w-[78px] opacity-75 sticker-float z-0 pointer-events-none'
+				className='absolute max-w-[44px] md:max-w-[78px] opacity-75 sticker-float z-0 pointer-events-none'
 				style={
 					{
 						left: '30%',
@@ -1021,7 +1052,7 @@ export default function ValentinePage() {
 			<img
 				src='/stickers/strawberry.png'
 				alt=''
-				className='absolute max-w-[86px] opacity-75 sticker-wiggle z-0 pointer-events-none'
+				className='absolute max-w-[44px] md:max-w-[86px] opacity-75 sticker-wiggle z-0 pointer-events-none'
 				style={
 					{
 						left: '50%',
@@ -1035,7 +1066,7 @@ export default function ValentinePage() {
 			<img
 				src='/stickers/heart.png'
 				alt=''
-				className='absolute max-w-[76px] opacity-75 sticker-float z-0 pointer-events-none'
+				className='absolute max-w-[44px] md:max-w-[76px] opacity-75 sticker-float z-0 pointer-events-none'
 				style={
 					{
 						right: '12%',
@@ -1049,7 +1080,7 @@ export default function ValentinePage() {
 			<img
 				src='/stickers/camera.png'
 				alt=''
-				className='absolute max-w-[70px] opacity-75 sticker-wiggle z-0 pointer-events-none'
+				className='absolute max-w-[44px] md:max-w-[70px] opacity-75 sticker-wiggle z-0 pointer-events-none'
 				style={
 					{
 						left: '22%',
@@ -1063,7 +1094,7 @@ export default function ValentinePage() {
 			<img
 				src='/stickers/flower1.png'
 				alt=''
-				className='absolute max-w-[74px] opacity-75 sticker-float z-0 pointer-events-none'
+				className='absolute max-w-[44px] md:max-w-[74px] opacity-75 sticker-float z-0 pointer-events-none'
 				style={
 					{
 						right: '5%',
@@ -1077,7 +1108,7 @@ export default function ValentinePage() {
 			<img
 				src='/stickers/cats.png'
 				alt=''
-				className='absolute max-w-[80px] opacity-75 sticker-wiggle z-0 pointer-events-none'
+				className='absolute max-w-[44px] md:max-w-[80px] opacity-75 sticker-wiggle z-0 pointer-events-none'
 				style={
 					{
 						left: '8%',
@@ -1091,7 +1122,7 @@ export default function ValentinePage() {
 			<img
 				src='/stickers/heartletter.png'
 				alt=''
-				className='absolute max-w-[72px] opacity-75 sticker-float z-0 pointer-events-none'
+				className='absolute max-w-[44px] md:max-w-[72px] opacity-75 sticker-float z-0 pointer-events-none'
 				style={
 					{
 						right: '28%',
@@ -1105,7 +1136,7 @@ export default function ValentinePage() {
 			<img
 				src='/stickers/miffy.png'
 				alt=''
-				className='absolute max-w-[68px] opacity-75 sticker-wiggle z-0 pointer-events-none'
+				className='absolute max-w-[44px] md:max-w-[68px] opacity-75 sticker-wiggle z-0 pointer-events-none'
 				style={
 					{
 						left: '42%',
@@ -1119,7 +1150,7 @@ export default function ValentinePage() {
 			<img
 				src='/stickers/jiji.png'
 				alt=''
-				className='absolute max-w-[74px] opacity-75 sticker-float z-0 pointer-events-none'
+				className='absolute max-w-[44px] md:max-w-[74px] opacity-75 sticker-float z-0 pointer-events-none'
 				style={
 					{
 						right: '42%',
@@ -1152,8 +1183,8 @@ export default function ValentinePage() {
 						<div className='bg-[#f5f0e8] border-2 md:border-4 border-[#a8a8a8] rounded-sm shadow-2xl w-[200px] md:w-[260px]'>
 							{/* Alert Header */}
 							<div className='text-center py-1 md:py-2 px-2 md:px-3 border-b border-b-2 border-[#a8a8a8]'>
-								<h2 className='text-base md:text-xl font-mono tracking-widest text-[#ffc0cb]'>
-									Alert
+								<h2 className='text-base md:text-xl font-mono tracking-widest text-[#f88094]'>
+									Alert!
 								</h2>
 							</div>
 
@@ -1164,13 +1195,13 @@ export default function ValentinePage() {
 									<img
 										src='/images/letter.png'
 										alt='Letter'
-										className='w-16 h-16 md:w-28 md:h-28 object-contain animate-float'
+										className='w-28 h-28 md:w-36 md:h-36 object-cover animate-float'
 										draggable={false}
 									/>
 								</div>
 
 								{/* Question Text */}
-								<p className='text-center text-xs md:text-sm font-mono tracking-wide text-[#b8b8b8] mb-2 md:mb-3'>
+								<p className='text-center text-xs md:text-sm font-mono tracking-wide text-[#999898] mb-2 md:mb-3'>
 									will you be my valentine?
 								</p>
 
@@ -1183,7 +1214,7 @@ export default function ValentinePage() {
 										style={{
 											transform: `scale(${yesScale})`,
 										}}
-										className='scrapbook-button px-2 py-1 md:px-4 md:py-2 bg-[#f5f0e8] text-[#b8b8b8] text-xs md:text-sm font-mono tracking-widest hover:bg-[#ebe6de] transition-all duration-200 border border-2 border-[#d8d8d8] rounded-sm shadow-md hover:shadow-lg'
+										className='scrapbook-button px-2 py-1 md:px-4 md:py-2 bg-[#f5f0e8] text-xs md:text-sm font-mono tracking-widest hover:bg-[#ebe6de] transition-all duration-200 border border-2 border-[#d8d8d8] rounded-sm shadow-md hover:shadow-lg'
 									>
 										YES
 									</button>
@@ -1193,7 +1224,7 @@ export default function ValentinePage() {
 										<button
 											ref={noButtonRef as any}
 											onClick={handleNoClick}
-											className='scrapbook-button px-2 py-1 md:px-4 md:py-2 bg-[#ffc0cb] text-[#b8b8b8] text-xs md:text-sm font-mono tracking-widest hover:bg-[#ffb0bb] transition-all duration-200 border border-2 border-[#ffb0c0] rounded-sm shadow-md hover:shadow-lg'
+											className='scrapbook-button px-2 py-1 md:px-4 md:py-2 bg-[#ffc0cb] text-xs md:text-sm font-mono tracking-widest hover:bg-[#ffb0bb] transition-all duration-200 border border-2 border-[#ffb0c0] rounded-sm shadow-md hover:shadow-lg'
 										>
 											NO
 										</button>
@@ -1205,7 +1236,7 @@ export default function ValentinePage() {
 												position: 'relative',
 												transform: `translate(${noButtonX}px, ${noButtonY}px)`,
 											}}
-											className='scrapbook-button px-2 py-1 md:px-4 md:py-2 bg-[#ffc0cb] text-[#b8b8b8] text-xs md:text-sm font-mono tracking-widest hover:bg-[#ffb0bb] transition-all duration-200 border border-2 border-[#ffb0c0] rounded-sm shadow-md hover:shadow-lg'
+											className='scrapbook-button px-2 py-1 md:px-4 md:py-2 bg-[#ffc0cb] text-xs md:text-sm font-mono tracking-widest hover:bg-[#ffb0bb] transition-all duration-200 border border-2 border-[#ffb0c0] rounded-sm shadow-md hover:shadow-lg'
 										>
 											NO
 										</button>
@@ -1300,7 +1331,7 @@ export default function ValentinePage() {
 									</div>
 									<div className='mt-0.5 md:mt-2 px-1 md:px-2 text-center'>
 										<p className='text-[8px] md:text-xs text-gray-400 font-semibold'>
-											Memory
+											{image.emoji ?? '❤️'}
 										</p>
 									</div>
 								</div>
