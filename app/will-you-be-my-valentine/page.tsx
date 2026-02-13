@@ -32,15 +32,19 @@ interface Heart {
 }
 
 const placeholderStickers = [
-  { id: 's1', src: 'https://via.placeholder.com/100x100/FF69B4/ffffff?text=Heart' },
-  { id: 's2', src: 'https://via.placeholder.com/100x100/FFB6C1/ffffff?text=Star' },
-  { id: 's3', src: 'https://via.placeholder.com/100x100/98FF98/ffffff?text=Flower' },
-  { id: 's4', src: 'https://via.placeholder.com/100x100/FFD700/ffffff?text=Sun' },
-  { id: 's5', src: 'https://via.placeholder.com/100x100/ADD8E6/ffffff?text=Cloud' },
-  { id: 's6', src: 'https://via.placeholder.com/100x100/DDA0DD/ffffff?text=Love' },
+  { id: 's1', src: '/stickers/star.png' },
+  { id: 's2', src: '/stickers/strawberry.png' },
+  { id: 's3', src: '/stickers/note.png' },
+  { id: 's4', src: '/stickers/flower.png' },
+  { id: 's5', src: '/stickers/apple.png' },
+  { id: 's6', src: '/stickers/ticket.png' },
+  { id: 's7', src: '/stickers/cats.png' },
+  { id: 's8', src: '/stickers/cherry.png' },
+  { id: 's9', src: '/stickers/flower1.png' },
+  { id: 's10', src: '/stickers/miffy.png' },
+  { id: 's11', src: '/stickers/star1.png' },
+  { id: 's12', src: '/stickers/twig.png' },
 ]
-
-const playfulTexts = ['are you sure?', '>:(', 'no u', 'come on...', 'pretty please?']
 
 const FloatingHearts = ({ hearts }: { hearts: Heart[] }) => {
   return (
@@ -99,11 +103,15 @@ export default function ValentinePage() {
   const yesButtonRef = useRef<HTMLButtonElement>(null)
   const heartIdRef = useRef(0)
   const imagesContainerRef = useRef<HTMLDivElement>(null)
+  const positionsAdjustedRef = useRef(false)
   const stickerCountRef = useRef(0)
 
   // Load images from localStorage
   useEffect(() => {
-    const savedImages = localStorage.getItem('valentineImages')
+    let savedImages = localStorage.getItem('valentineImages')
+    if (!savedImages) {
+      savedImages = localStorage.getItem('valentineDefaults')
+    }
     if (savedImages) {
       try {
         const parsed = JSON.parse(savedImages)
@@ -121,6 +129,44 @@ export default function ValentinePage() {
       }
     }
   }, [])
+
+  // Center initial polaroid positions inside the interactive board (run once)
+  useEffect(() => {
+    if (images.length === 0) return
+    if (positionsAdjustedRef.current) return
+
+      const adjust = () => {
+      const container = imagesContainerRef.current
+      if (!container) {
+        requestAnimationFrame(adjust)
+        return
+      }
+
+      const rect = container.getBoundingClientRect()
+      const cols = Math.min(3, images.length)
+      // Mobile polaroids are much smaller so more can fit (approx 6 across)
+      const polaroidW = window.innerWidth < 768 ? 56 : 160
+      const polaroidH = window.innerWidth < 768 ? 72 : 220
+      const gapX = polaroidW + 24
+      const startX = rect.width / 2 - ((cols - 1) / 2) * gapX - polaroidW / 2
+      const startY = rect.height * 0.18
+
+      const newImages = images.map((img, index) => {
+        const col = index % 3
+        const row = Math.floor(index / 3)
+        return {
+          ...img,
+          x: Math.max(8, startX + col * gapX),
+          y: Math.max(8, startY + row * (polaroidH + 20)),
+        }
+      })
+
+      positionsAdjustedRef.current = true
+      setImages(newImages)
+    }
+
+    adjust()
+  }, [images.length, isMobile])
 
   // Detect mobile
   useEffect(() => {
@@ -163,8 +209,8 @@ export default function ValentinePage() {
     setHearts((prev) => [...prev, newHeart])
   }
 
-  // Handle image dragging
-  const handleImageMouseDown = (e: React.MouseEvent, imageId: string) => {
+  // Handle image dragging (supports pointer events)
+  const handleImageMouseDown = (e: any, imageId: string) => {
     if (answered) return
     setDraggedImageId(imageId)
     const image = images.find(img => img.id === imageId)
@@ -195,7 +241,7 @@ export default function ValentinePage() {
   }
 
   // Handle already placed sticker dragging
-  const handlePlacedStickerMouseDown = (e: React.MouseEvent, stickerId: string) => {
+  const handlePlacedStickerMouseDown = (e: any, stickerId: string) => {
     if (answered) return
     setDraggedStickerId(stickerId)
     const sticker = stickers.find(s => s.id === stickerId)
@@ -341,56 +387,15 @@ export default function ValentinePage() {
     router.push('/woohoo')
   }
 
-  if (answered) {
-    return (
-      <div className="min-h-screen bg-gradient-to-br from-pink-200 via-rose-100 to-pink-300 flex items-center justify-center p-4">
-        <FloatingHearts hearts={hearts} />
-        <div className="text-center space-y-8 max-w-2xl relative z-10">
-          <style>{`
-            @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&display=swap');
-            
-            @keyframes celebrate {
-              0%, 100% { transform: scale(1) rotate(0deg); }
-              25% { transform: scale(1.1) rotate(-2deg); }
-              50% { transform: scale(1.15) rotate(2deg); }
-              75% { transform: scale(1.1) rotate(-2deg); }
-            }
-            
-            .celebrate-text {
-              font-family: 'Caveat', cursive;
-              animation: celebrate 0.6s ease-in-out infinite;
-            }
-          `}</style>
-
-          <div className="space-y-6">
-            <h1 className="celebrate-text text-6xl md:text-8xl font-bold text-red-600">
-              Yes!
-            </h1>
-            <p className="text-2xl md:text-3xl text-rose-600 font-semibold">
-              You&apos;ve made me the happiest!
-            </p>
-            <p className="text-lg md:text-xl text-rose-700">
-              Looking forward to spending Valentine&apos;s Day with you
-            </p>
-          </div>
-
-          <div className="relative h-40 mt-12">
-            <div className="absolute -top-10 left-5 text-4xl">🌹</div>
-            <div className="absolute -top-5 right-8 text-4xl">💐</div>
-            <div className="absolute bottom-0 left-1/4 text-3xl">✨</div>
-            <div className="absolute bottom-5 right-1/4 text-3xl">💖</div>
-          </div>
-        </div>
-      </div>
-    )
-  }
-
   return (
     <div
       className="min-h-screen bg-gradient-to-br from-green-50 via-amber-50 to-rose-50 flex flex-col md:flex-row relative overflow-hidden"
       onMouseMove={handleMouseMove}
+      onPointerMove={handleMouseMove as any}
       onMouseUp={handleMouseUp}
+      onPointerUp={handleMouseUp as any}
       onMouseLeave={handleMouseUp}
+      onPointerLeave={handleMouseUp as any}
     >
       <FloatingHearts hearts={hearts} />
       
@@ -477,21 +482,31 @@ export default function ValentinePage() {
       <div className="absolute top-1/3 right-10 opacity-15 text-green-300 text-4xl pointer-events-none">🌿</div>
 
       {/* Main Content */}
-      <div className="flex-1 flex flex-col items-center justify-center w-full min-h-screen p-4 gap-6 relative z-10">
+      <div className="flex-1 flex flex-col items-center justify-center w-full min-h-screen p-4 gap-6 relative z-10 bg-transparent">
         {/* Scrapbook Paper */}
+        {/* Outer corkboard background */}
         <div
-          ref={imagesContainerRef}
-          className="relative w-full max-w-3xl aspect-[4/3] cursor-grab active:cursor-grabbing rounded-lg shadow-2xl overflow-hidden bg-amber-50"
-          style={{ 
-            backgroundImage: `linear-gradient(#d4a574 1px, transparent 1px), linear-gradient(90deg, #d4a574 1px, transparent 1px)`,
-            backgroundSize: '20px 20px',
+          className="w-full max-w-4xl flex items-center justify-center"
+          style={{
+            backgroundImage: `url('/bg/corkboard.png')`,
+            backgroundSize: 'contain',
+            backgroundPosition: 'center',
+            backgroundRepeat: 'no-repeat',
+            padding: '24px',
           }}
         >
+          {/* Inner board area (smaller than corkboard) - this is the interactive surface */}
+          <div
+            ref={imagesContainerRef}
+            className="relative w-full max-w-3xl aspect-[4/3] cursor-grab active:cursor-grabbing rounded-lg overflow-hidden bg-transparent"
+            style={{ boxSizing: 'border-box' }}
+          >
           {/* Polaroid Images */}
           {images.map((image) => (
             <div
               key={image.id}
               onMouseDown={(e) => handleImageMouseDown(e, image.id)}
+              onPointerDown={(e) => handleImageMouseDown(e, image.id)}
               style={{
                 transform: `translate(${image.x}px, ${image.y}px) rotate(${image.rotation}deg) scale(${image.scale})`,
                 position: 'absolute',
@@ -499,8 +514,8 @@ export default function ValentinePage() {
               }}
               className="select-none"
             >
-              <div className="w-32 md:w-40 bg-white rounded-sm shadow-lg hover:shadow-xl transition-shadow" style={{ padding: '6px 6px 32px 6px' }}>
-                <div className="w-full h-24 md:h-32 overflow-hidden">
+              <div className="w-16 md:w-40 bg-white rounded-sm shadow-lg hover:shadow-xl transition-shadow p-0.5 md:p-2">
+                <div className="w-full h-18 md:h-32 overflow-hidden">
                   <img
                     src={image.src}
                     alt={`Memory ${image.id}`}
@@ -508,8 +523,8 @@ export default function ValentinePage() {
                     draggable={false}
                   />
                 </div>
-                <div className="mt-2 px-2 text-center">
-                  <p className="text-xs text-gray-400 font-semibold">Memory</p>
+                <div className="mt-0.5 md:mt-2 px-1 md:px-2 text-center">
+                  <p className="text-[8px] md:text-xs text-gray-400 font-semibold">Memory</p>
                 </div>
               </div>
             </div>
@@ -520,21 +535,24 @@ export default function ValentinePage() {
             <div
               key={sticker.id}
               onMouseDown={(e) => handlePlacedStickerMouseDown(e, sticker.id)}
+              onPointerDown={(e) => handlePlacedStickerMouseDown(e, sticker.id)}
               style={{
                 transform: `translate(${sticker.x}px, ${sticker.y}px) rotate(${sticker.rotation}deg) scale(${sticker.scale})`,
                 position: 'absolute',
                 cursor: draggedStickerId === sticker.id ? 'grabbing' : 'grab',
+                touchAction: 'none',
               }}
-              className="select-none rounded-lg shadow-md hover:shadow-lg transition-shadow"
+              className="select-none"
             >
               <img
                 src={sticker.src}
                 alt="Sticker"
-                className="w-16 h-16 md:w-20 md:h-20 object-cover rounded-lg"
+                className="w-20 h-20 md:w-28 md:h-28 object-contain"
                 draggable={false}
               />
             </div>
           ))}
+          </div>
         </div>
 
         {/* Question and Buttons */}
@@ -578,7 +596,7 @@ export default function ValentinePage() {
                 <img
                   src="https://via.placeholder.com/200x200/87CEEB/ffffff?text=NO+%F0%9F%98%9E"
                   alt="No"
-                  className="w-24 md:w-32 h-24 md:h-32 object-cover rounded-full shadow-lg border-4 border-white"
+                  className="w-24 md:w-32 h-24 md:h-32 object-cover shadow-lg border-white"
                   draggable={false}
                 />
               </div>
@@ -618,6 +636,7 @@ export default function ValentinePage() {
           <div
             key={stickerOption.id}
             onMouseDown={(e) => handleStickerMouseDown(e, stickerOption.src)}
+            onPointerDown={(e) => handleStickerMouseDown(e, stickerOption.src)}
             className="cursor-grab hover:scale-110 transition-transform active:cursor-grabbing relative"
             style={{ transform: `rotate(${(index % 2 === 0 ? -2 : 2)}deg)` }}
             title="Drag to paper"
@@ -625,7 +644,7 @@ export default function ValentinePage() {
             <img
               src={stickerOption.src}
               alt="Sticker"
-              className="w-full h-20 object-cover rounded-sm shadow-md border-2 border-white"
+              className="w-full h-20 object-contain"
               draggable={false}
             />
           </div>
@@ -641,6 +660,7 @@ export default function ValentinePage() {
               <div
                 key={stickerOption.id}
                 onMouseDown={(e) => handleStickerMouseDown(e, stickerOption.src)}
+                onPointerDown={(e) => handleStickerMouseDown(e, stickerOption.src)}
                 className="cursor-grab hover:scale-110 transition-transform active:cursor-grabbing flex-shrink-0"
                 style={{ transform: `rotate(${(index % 2 === 0 ? -3 : 3)}deg)` }}
               >

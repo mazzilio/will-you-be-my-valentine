@@ -7,10 +7,25 @@ export default function HelloPage() {
   const [uploadedImages, setUploadedImages] = useState<string[]>([])
   const fileInputRef = useRef<HTMLInputElement>(null)
   const router = useRouter()
+  const [hasDefaults, setHasDefaults] = useState(false)
 
   useEffect(() => {
     const savedImages = localStorage.getItem('valentineImages')
-    if (savedImages) setUploadedImages(JSON.parse(savedImages))
+    if (savedImages) {
+      try {
+        const parsed: string[] = JSON.parse(savedImages)
+        // Only treat data URLs (user uploads) as "uploadedImages" so remote defaults don't show here
+        const userImages = parsed.filter((src) => typeof src === 'string' && src.startsWith('data:'))
+        if (userImages.length > 0) setUploadedImages(userImages)
+      } catch (e) {
+        console.error('Failed to parse savedImages', e)
+      }
+    }
+  }, [])
+
+  useEffect(() => {
+    const defaults = localStorage.getItem('valentineDefaults')
+    setHasDefaults(Boolean(defaults))
   }, [])
 
   const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -28,6 +43,18 @@ export default function HelloPage() {
       }
       reader.readAsDataURL(file)
     })
+  }
+
+  const handleRemoveImage = (index: number) => {
+    const newImages = [...uploadedImages]
+    newImages.splice(index, 1)
+    setUploadedImages(newImages)
+
+    if (newImages.length > 0) {
+      localStorage.setItem('valentineImages', JSON.stringify(newImages))
+    } else {
+      localStorage.removeItem('valentineImages')
+    }
   }
 
   const handleContinue = () => {
@@ -48,7 +75,7 @@ export default function HelloPage() {
       'https://via.placeholder.com/280x280/DDA0DD/ffffff?text=Memory+9',
       'https://via.placeholder.com/280x280/B0E0E6/ffffff?text=Memory+10',
     ]
-    localStorage.setItem('valentineImages', JSON.stringify(defaultImages))
+    localStorage.setItem('valentineDefaults', JSON.stringify(defaultImages))
     localStorage.setItem('hasSeenIntro', 'true')
     router.push('/will-you-be-my-valentine')
   }
@@ -144,16 +171,25 @@ export default function HelloPage() {
                 {uploadedImages.map((img, idx) => (
                   <div 
                     key={idx} 
-                    className="bg-white p-2 shadow-lg transform hover:scale-110 transition-transform"
+                    className="relative bg-white p-2 shadow-lg transform hover:scale-110 transition-transform"
                     style={{ 
                       transform: `rotate(${(idx % 2 === 0 ? -3 : 3)}deg)`,
                       paddingBottom: '30px'
                     }}
                   >
+                    <button
+                      onClick={() => handleRemoveImage(idx)}
+                      aria-label={`Remove photo ${idx + 1}`}
+                      className="absolute -top-2 -right-2 w-7 h-7 md:w-8 md:h-8 bg-pink-300 text-white rounded-full flex items-center justify-center shadow-md hover:bg-pink-400 transition"
+                      style={{ fontFamily: 'Caveat, cursive' }}
+                    >
+                      ✕
+                    </button>
+
                     <img 
                       src={img} 
                       alt={`Upload ${idx + 1}`} 
-                      className="w-20 h-20 object-cover" 
+                      className="w-20 h-20 object-cover rounded-sm" 
                     />
                   </div>
                 ))}
@@ -165,8 +201,9 @@ export default function HelloPage() {
         {/* Action Buttons as circular images */}
         <div className="flex flex-col md:flex-row gap-6 justify-center items-center">
           <div
-            onClick={handleContinue}
-            className={`cursor-pointer hover:scale-110 transition-transform ${uploadedImages.length === 0 ? 'opacity-50 cursor-not-allowed' : ''}`}
+            onClick={() => (uploadedImages.length > 0 || hasDefaults) && handleContinue()}
+            aria-disabled={!(uploadedImages.length > 0 || hasDefaults)}
+            className={`cursor-pointer hover:scale-110 transition-transform ${!(uploadedImages.length > 0 || hasDefaults) ? 'opacity-50 cursor-not-allowed' : ''}`}
           >
             <img
               src="https://via.placeholder.com/180x180/FF69B4/ffffff?text=Continue+%E2%9E%A1%EF%B8%8F"
@@ -175,7 +212,7 @@ export default function HelloPage() {
               draggable={false}
             />
           </div>
-          
+
           <div
             onClick={handleUseDefaults}
             className="cursor-pointer hover:scale-110 transition-transform"
