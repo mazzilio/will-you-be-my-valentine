@@ -719,39 +719,51 @@ export default function ValentinePage() {
         {/* Alert Dialog - Positioned above corkboard */}
         {showAlert && !answered && (
           <div className="mb-4 animate-scale-in flex justify-center">
-            <div className="bg-[#f5f0e8] border-4 border-[#a8a8a8] rounded-sm shadow-2xl w-[280px]">
+            <div className="bg-[#f5f0e8] border-2 md:border-4 border-[#a8a8a8] rounded-sm shadow-2xl w-[200px] md:w-[280px]">
               {/* Alert Header */}
-              <div className="text-center py-2 px-3 border-b-2 border-[#a8a8a8]">
-                <h2 className="text-xl font-mono tracking-widest text-[#ffc0cb]">
+              <div className="text-center py-1 md:py-2 px-2 md:px-3 border-b border-b-2 border-[#a8a8a8]">
+                <h2 className="text-base md:text-xl font-mono tracking-widest text-[#ffc0cb]">
                   Alert
                 </h2>
               </div>
 
               {/* Inner Content Box */}
-              <div className="bg-white border-2 border-[#a8a8a8] rounded-sm pb-3 m-2">
+              <div className="bg-white border border-2 border-[#a8a8a8] rounded-sm p-2 md:p-3 m-1 md:m-2">
                 {/* Letter Image */}
-                <div className="flex justify-center">
-                  <img
-                    src="/images/letter.png"
-                    alt="Letter"
-                    className="w-40 h-40 object-contain animate-float"
+                <div className="flex justify-center mb-2 md:mb-3">
+                  <img 
+                    src="/images/letter.png" 
+                    alt="Letter" 
+                    className="w-10 h-10 md:w-16 md:h-16 object-contain animate-float"
                     draggable={false}
                   />
                 </div>
 
                 {/* Question Text */}
-                <p className="text-center text-sm font-mono tracking-wide text-[#b8b8b8]">
-                  will you be my valentine?
+                <p className="text-center text-xs md:text-sm font-mono tracking-wide text-[#b8b8b8] mb-2 md:mb-3">
+                  read your message?
                 </p>
 
+                {/* Playful Text */}
+                {playfulText && (
+                  <p className="text-center text-[10px] md:text-xs text-[#ffc0cb] font-mono animate-heartbeat mb-1 md:mb-2">
+                    {playfulText}
+                  </p>
+                )}
+                {!playfulText && isMobile && noClickCount > 0 && (
+                  <p className="text-center text-[10px] md:text-xs text-[#ffc0cb] font-mono mb-1 md:mb-2">
+                    Come on, you know you want to...
+                  </p>
+                )}
+
                 {/* Buttons */}
-                <div className="flex flex-row gap-2 items-center justify-center w-full">
+                <div className="flex flex-row gap-1 md:gap-2 items-center justify-center w-full">
                   {/* YES Button */}
                   <button
                     ref={yesButtonRef as any}
                     onClick={handleYesClick}
                     style={{ transform: `scale(${yesScale})` }}
-                    className="scrapbook-button px-4 py-2 bg-[#f5f0e8] text-[#b8b8b8] text-sm font-mono tracking-widest hover:bg-[#ebe6de] transition-all duration-200 border-2 border-[#d8d8d8] rounded-sm shadow-md hover:shadow-lg"
+                    className="scrapbook-button px-2 py-1 md:px-4 md:py-2 bg-[#f5f0e8] text-[#b8b8b8] text-xs md:text-sm font-mono tracking-widest hover:bg-[#ebe6de] transition-all duration-200 border border-2 border-[#d8d8d8] rounded-sm shadow-md hover:shadow-lg"
                   >
                     YES
                   </button>
@@ -761,7 +773,7 @@ export default function ValentinePage() {
                     <button
                       ref={noButtonRef as any}
                       onClick={handleNoClick}
-                      className="scrapbook-button px-4 py-2 bg-[#ffc0cb] text-[#b8b8b8] text-sm font-mono tracking-widest hover:bg-[#ffb0bb] transition-all duration-200 border-2 border-[#ffb0c0] rounded-sm shadow-md hover:shadow-lg"
+                      className="scrapbook-button px-2 py-1 md:px-4 md:py-2 bg-[#ffc0cb] text-[#b8b8b8] text-xs md:text-sm font-mono tracking-widest hover:bg-[#ffb0bb] transition-all duration-200 border border-2 border-[#ffb0c0] rounded-sm shadow-md hover:shadow-lg"
                     >
                       NO
                     </button>
@@ -773,11 +785,16 @@ export default function ValentinePage() {
                         position: 'relative',
                         transform: `translate(${noButtonX}px, ${noButtonY}px)`,
                       }}
-                      className="scrapbook-button px-4 py-2 bg-[#ffc0cb] text-[#b8b8b8] text-sm font-mono tracking-widest hover:bg-[#ffb0bb] transition-all duration-200 border-2 border-[#ffb0c0] rounded-sm shadow-md hover:shadow-lg"
+                      className="scrapbook-button px-2 py-1 md:px-4 md:py-2 bg-[#ffc0cb] text-[#b8b8b8] text-xs md:text-sm font-mono tracking-widest hover:bg-[#ffb0bb] transition-all duration-200 border border-2 border-[#ffb0c0] rounded-sm shadow-md hover:shadow-lg"
                     >
                       NO
                     </button>
                   )}
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
                 </div>
               </div>
             </div>
