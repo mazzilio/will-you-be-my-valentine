@@ -10,6 +10,11 @@ interface ScrapbookImage {
   y: number
   rotation: number
   scale: number
+  accessory?: {
+    src: string
+    isFalling?: boolean
+    isAppearing?: boolean
+  }
 }
 
 interface Sticker {
@@ -45,6 +50,22 @@ const placeholderStickers = [
   { id: 's11', src: '/stickers/star1.png' },
   { id: 's12', src: '/stickers/twig.png' },
 ]
+
+const accessories = [
+  '/pins/clip1.png',
+  '/pins/clip.png',
+  '/pins/clip2.png',
+  '/pins/clip3.png',
+  '/pins/clip4.png',
+  '/pins/pin1.png',
+  '/pins/pin2.png',
+  '/pins/bow.png',
+  '/pins/bow1.png',
+]
+
+const getRandomAccessory = () => {
+  return accessories[Math.floor(Math.random() * accessories.length)]
+}
 
 const FloatingHearts = ({ hearts }: { hearts: Heart[] }) => {
   return (
@@ -99,6 +120,9 @@ export default function ValentinePage() {
   const [answered, setAnswered] = useState(false)
   const [hearts, setHearts] = useState<Heart[]>([])
   const [lastHeartTime, setLastHeartTime] = useState(0)
+  const [showAlert, setShowAlert] = useState(false)
+  const [imagesMoved, setImagesMoved] = useState(0)
+  const [stickersAdded, setStickersAdded] = useState(0)
   const noButtonRef = useRef<HTMLButtonElement>(null)
   const yesButtonRef = useRef<HTMLButtonElement>(null)
   const heartIdRef = useRef(0)
@@ -120,10 +144,26 @@ export default function ValentinePage() {
           src,
           x: 40 + (index % 3) * 200,
           y: 50 + Math.floor(index / 3) * 220,
-          rotation: (Math.random() - 0.5) * 20,
-          scale: 0.7 + Math.random() * 0.2,
+          rotation: 0,
+          scale: 0.8,
+          accessory: undefined,
         }))
+
         setImages(scrapbookImages)
+
+        // Initialize random values and accessories after mount (client-side only)
+        setTimeout(() => {
+          setImages(prevImages => prevImages.map(img => ({
+            ...img,
+            rotation: (Math.random() - 0.5) * 20,
+            scale: 0.7 + Math.random() * 0.2,
+            accessory: {
+              src: getRandomAccessory(),
+              isFalling: false,
+              isAppearing: true,
+            },
+          })))
+        }, 100)
       } catch (e) {
         console.error('Failed to load images', e)
       }
@@ -135,7 +175,7 @@ export default function ValentinePage() {
     if (images.length === 0) return
     if (positionsAdjustedRef.current) return
 
-      const adjust = () => {
+    const adjust = () => {
       const container = imagesContainerRef.current
       if (!container) {
         requestAnimationFrame(adjust)
@@ -213,6 +253,14 @@ export default function ValentinePage() {
   const handleImageMouseDown = (e: any, imageId: string) => {
     if (answered) return
     setDraggedImageId(imageId)
+
+    // Trigger accessory fall animation
+    setImages(images.map(img =>
+      img.id === imageId && img.accessory
+        ? { ...img, accessory: { ...img.accessory, isFalling: true, isAppearing: false } }
+        : img
+    ))
+
     const image = images.find(img => img.id === imageId)
     if (image && imagesContainerRef.current) {
       const container = imagesContainerRef.current.getBoundingClientRect()
@@ -260,10 +308,10 @@ export default function ValentinePage() {
       setImages(images.map(img =>
         img.id === draggedImageId
           ? {
-              ...img,
-              x: Math.max(0, Math.min(e.clientX - container.left - dragOffset.x, container.width - 120)),
-              y: Math.max(0, Math.min(e.clientY - container.top - dragOffset.y, container.height - 120)),
-            }
+            ...img,
+            x: Math.max(0, Math.min(e.clientX - container.left - dragOffset.x, container.width - 120)),
+            y: Math.max(0, Math.min(e.clientY - container.top - dragOffset.y, container.height - 120)),
+          }
           : img
       ))
     }
@@ -273,19 +321,41 @@ export default function ValentinePage() {
       setStickers(stickers.map(s =>
         s.id === draggedStickerId
           ? {
-              ...s,
-              x: Math.max(0, Math.min(e.clientX - container.left - dragOffset.x, container.width - 80)),
-              y: Math.max(0, Math.min(e.clientY - container.top - dragOffset.y, container.height - 80)),
-            }
+            ...s,
+            x: Math.max(0, Math.min(e.clientX - container.left - dragOffset.x, container.width - 80)),
+            y: Math.max(0, Math.min(e.clientY - container.top - dragOffset.y, container.height - 80)),
+          }
           : s
       ))
     }
   }
 
   const handleMouseUp = () => {
+    // Add new accessory when drag ends
+    if (draggedImageId) {
+      setImagesMoved(prev => prev + 1)
+      setTimeout(() => {
+        setImages(prevImages => prevImages.map(img =>
+          img.id === draggedImageId
+            ? { ...img, accessory: { src: getRandomAccessory(), isFalling: false, isAppearing: true } }
+            : img
+        ))
+      }, 300)
+    }
+
     setDraggedImageId(null)
     setDraggedStickerId(null)
   }
+
+  // Show alert after user has moved 3 images or added 3 stickers
+  useEffect(() => {
+    const totalInteractions = imagesMoved + stickersAdded
+    if (totalInteractions >= 3 && !showAlert && !answered) {
+      setTimeout(() => {
+        setShowAlert(true)
+      }, 500)
+    }
+  }, [imagesMoved, stickersAdded, showAlert, answered])
 
   // Mouse move tracking for desktop
   useEffect(() => {
@@ -311,29 +381,29 @@ export default function ValentinePage() {
         if (distance < 120) {
           // Calculate direction away from cursor
           const angle = Math.atan2(buttonCenterY - e.clientY, buttonCenterX - e.clientX)
-          
+
           // Smooth movement: move gradually based on how close cursor is
           const moveSpeed = 0.3
           const pushDistance = (120 - distance) * moveSpeed
-          
+
           const moveX = Math.cos(angle) * pushDistance
           const moveY = Math.sin(angle) * pushDistance
 
           // Calculate new position with boundary constraints
           const newX = noButtonX + moveX
           const newY = noButtonY + moveY
-          
+
           // Get button dimensions for boundary checking
           const buttonWidth = buttonRect.width
           const buttonHeight = buttonRect.height
           const margin = 20 // Keep button 20px away from edges
-          
+
           // Constrain to viewport bounds
           const maxX = window.innerWidth - buttonCenterX - buttonWidth / 2 - margin
           const minX = -buttonCenterX + buttonWidth / 2 + margin
           const maxY = window.innerHeight - buttonCenterY - buttonHeight / 2 - margin
           const minY = -buttonCenterY + buttonHeight / 2 + margin
-          
+
           const constrainedX = Math.max(minX, Math.min(maxX, newX))
           const constrainedY = Math.max(minY, Math.min(maxY, newY))
 
@@ -398,7 +468,7 @@ export default function ValentinePage() {
       onPointerLeave={handleMouseUp as any}
     >
       <FloatingHearts hearts={hearts} />
-      
+
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&display=swap');
 
@@ -432,12 +502,75 @@ export default function ValentinePage() {
           50%, 100% { opacity: 0; }
         }
         
+        @keyframes accessoryFall {
+          0% {
+            transform: translate(-50%, 0) rotate(0deg);
+            opacity: 1;
+          }
+          100% {
+            transform: translate(-50%, 200px) rotate(180deg);
+            opacity: 0;
+          }
+        }
+        
+        @keyframes accessoryAppear {
+          0% {
+            transform: translate(-50%, -20px) scale(0);
+            opacity: 0;
+          }
+          50% {
+            transform: translate(-50%, -5px) scale(1.2);
+          }
+          100% {
+            transform: translate(-50%, 0) scale(1);
+            opacity: 1;
+          }
+        }
+        
         .animate-float {
           animation: float 3s ease-in-out infinite;
         }
         
         .animate-heartbeat {
           animation: heartbeat 1.5s ease-in-out infinite;
+        }
+        
+        .accessory-fall {
+          animation: accessoryFall 0.6s ease-in forwards;
+        }
+        
+        .accessory-appear {
+          animation: accessoryAppear 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+        }
+        
+        @keyframes scaleIn {
+          0% {
+            transform: scale(0.7);
+            opacity: 0;
+          }
+          100% {
+            transform: scale(1);
+            opacity: 1;
+          }
+        }
+        
+        .animate-scale-in {
+          animation: scaleIn 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+        }
+        
+        @keyframes fadeIn {
+          0% {
+            opacity: 0;
+            transform: translateY(-10px);
+          }
+          100% {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+        
+        .animate-fade-in {
+          animation: fadeIn 0.6s ease-out forwards;
         }
 
         .written-text {
@@ -476,13 +609,193 @@ export default function ValentinePage() {
         }
       `}</style>
 
-      {/* Decorative elements */}
-      <div className="absolute top-10 left-8 opacity-20 text-green-400 text-6xl pointer-events-none">✿</div>
-      <div className="absolute bottom-20 right-12 opacity-20 text-red-300 text-5xl pointer-events-none">🍓</div>
-      <div className="absolute top-1/3 right-10 opacity-15 text-green-300 text-4xl pointer-events-none">🌿</div>
+      {/* Decorative sticker elements - scattered across entire page */}
+      <img
+        src="/stickers/flower.png"
+        alt=""
+        className="absolute max-w-[70px] opacity-20 sticker-float z-0 pointer-events-none"
+        style={{ top: '5%', left: '3%', '--rotate-start': '12deg', '--duration': '6s', '--delay': '0s' } as any}
+      />
+      <img
+        src="/stickers/cats.png"
+        alt=""
+        className="absolute max-w-[85px] opacity-20 sticker-wiggle z-0 pointer-events-none"
+        style={{ top: '12%', right: '5%', '--rotate-start': '-6deg', '--duration': '5s', '--delay': '1s' } as any}
+      />
+      <img
+        src="/stickers/star.png"
+        alt=""
+        className="absolute max-w-[65px] opacity-20 sticker-float z-0 pointer-events-none"
+        style={{ bottom: '15%', left: '8%', '--rotate-start': '-12deg', '--duration': '7s', '--delay': '2s' } as any}
+      />
+      <img
+        src="/stickers/flower1.png"
+        alt=""
+        className="absolute max-w-[80px] opacity-20 sticker-wiggle z-0 pointer-events-none"
+        style={{ bottom: '8%', right: '4%', '--rotate-start': '6deg', '--duration': '6.5s', '--delay': '0.5s' } as any}
+      />
+      <img
+        src="/stickers/cherry.png"
+        alt=""
+        className="absolute max-w-[60px] opacity-20 sticker-float z-0 pointer-events-none"
+        style={{ top: '48%', left: '2%', '--rotate-start': '-3deg', '--duration': '5.5s', '--delay': '1.5s' } as any}
+      />
+      <img
+        src="/stickers/strawberry.png"
+        alt=""
+        className="absolute max-w-[68px] opacity-20 sticker-wiggle z-0 pointer-events-none"
+        style={{ top: '25%', right: '12%', '--rotate-start': '12deg', '--duration': '6s', '--delay': '2.5s' } as any}
+      />
+      <img
+        src="/stickers/miffy.png"
+        alt=""
+        className="absolute max-w-[72px] opacity-20 sticker-float z-0 pointer-events-none"
+        style={{ bottom: '32%', right: '3%', '--rotate-start': '-6deg', '--duration': '7s', '--delay': '1s' } as any}
+      />
+      <img
+        src="/stickers/star1.png"
+        alt=""
+        className="absolute max-w-[58px] opacity-20 sticker-wiggle z-0 pointer-events-none"
+        style={{ top: '65%', left: '6%', '--rotate-start': '25deg', '--duration': '5s', '--delay': '0s' } as any}
+      />
+      <img
+        src="/stickers/flower2.png"
+        alt=""
+        className="absolute max-w-[55px] opacity-20 sticker-float z-0 pointer-events-none"
+        style={{ top: '38%', right: '18%', '--rotate-start': '-15deg', '--duration': '6.5s', '--delay': '3s' } as any}
+      />
+      <img
+        src="/stickers/hearts.png"
+        alt=""
+        className="absolute max-w-[63px] opacity-20 sticker-wiggle z-0 pointer-events-none"
+        style={{ bottom: '42%', left: '15%', '--rotate-start': '8deg', '--duration': '6s', '--delay': '2s' } as any}
+      />
+      <img
+        src="/stickers/heart1.png"
+        alt=""
+        className="absolute max-w-[50px] opacity-20 sticker-float z-0 pointer-events-none"
+        style={{ top: '78%', right: '22%', '--rotate-start': '-25deg', '--duration': '7s', '--delay': '0.5s' } as any}
+      />
+      <img
+        src="/stickers/star2.png"
+        alt=""
+        className="absolute max-w-[56px] opacity-20 sticker-wiggle z-0 pointer-events-none"
+        style={{ bottom: '55%', left: '22%', '--rotate-start': '35deg', '--duration': '5.5s', '--delay': '1.5s' } as any}
+      />
+      <img
+        src="/stickers/flower.png"
+        alt=""
+        className="absolute max-w-[62px] opacity-20 sticker-float z-0 pointer-events-none"
+        style={{ top: '90%', left: '45%', '--rotate-start': '-18deg', '--duration': '6s', '--delay': '2.5s' } as any}
+      />
+      <img
+        src="/stickers/star.png"
+        alt=""
+        className="absolute max-w-[54px] opacity-20 sticker-wiggle z-0 pointer-events-none"
+        style={{ top: '3%', left: '50%', '--rotate-start': '22deg', '--duration': '7s', '--delay': '1s' } as any}
+      />
+      <img
+        src="/stickers/cherry.png"
+        alt=""
+        className="absolute max-w-[58px] opacity-20 sticker-float z-0 pointer-events-none"
+        style={{ bottom: '68%', right: '35%', '--rotate-start': '-8deg', '--duration': '5.5s', '--delay': '3s' } as any}
+      />
 
       {/* Main Content */}
       <div className="flex-1 flex flex-col items-center justify-center w-full min-h-screen p-4 gap-6 relative z-10 bg-transparent">
+
+        {/* Instructional Text */}
+        {!showAlert && !answered && (
+          <div className="text-center mb-4 animate-fade-in">
+            <p className="text-lg md:text-2xl font-mono tracking-wide text-[#6b6b6b] mb-2">
+              Decorate your board!
+            </p>
+            <p className="text-sm md:text-base font-mono text-[#a8a8a8]">
+              Drag stickers and move polaroids to create your scrapbook
+            </p>
+          </div>
+        )}
+
+        {/* Alert Dialog - Positioned above corkboard */}
+        {showAlert && !answered && (
+          <div className="mb-4 animate-scale-in flex justify-center">
+            <div className="bg-[#f5f0e8] border-2 md:border-4 border-[#a8a8a8] rounded-sm shadow-2xl w-[200px] md:w-[280px]">
+              {/* Alert Header */}
+              <div className="text-center py-1 md:py-2 px-2 md:px-3 border-b border-b-2 border-[#a8a8a8]">
+                <h2 className="text-base md:text-xl font-mono tracking-widest text-[#ffc0cb]">
+                  Alert
+                </h2>
+              </div>
+
+              {/* Inner Content Box */}
+              <div className="bg-white border border-2 border-[#a8a8a8] rounded-sm p-2 md:p-3 m-1 md:m-2">
+                {/* Letter Image */}
+                <div className="flex justify-center mb-2 md:mb-3">
+                  <img 
+                    src="/images/letter.png" 
+                    alt="Letter" 
+                    className="w-10 h-10 md:w-16 md:h-16 object-contain animate-float"
+                    draggable={false}
+                  />
+                </div>
+
+                {/* Question Text */}
+                <p className="text-center text-xs md:text-sm font-mono tracking-wide text-[#b8b8b8] mb-2 md:mb-3">
+                  read your message?
+                </p>
+
+                {/* Playful Text */}
+                {playfulText && (
+                  <p className="text-center text-[10px] md:text-xs text-[#ffc0cb] font-mono animate-heartbeat mb-1 md:mb-2">
+                    {playfulText}
+                  </p>
+                )}
+                {!playfulText && isMobile && noClickCount > 0 && (
+                  <p className="text-center text-[10px] md:text-xs text-[#ffc0cb] font-mono mb-1 md:mb-2">
+                    Come on, you know you want to...
+                  </p>
+                )}
+
+                {/* Buttons */}
+                <div className="flex flex-row gap-1 md:gap-2 items-center justify-center w-full">
+                  {/* YES Button */}
+                  <button
+                    ref={yesButtonRef as any}
+                    onClick={handleYesClick}
+                    style={{ transform: `scale(${yesScale})` }}
+                    className="scrapbook-button px-2 py-1 md:px-4 md:py-2 bg-[#f5f0e8] text-[#b8b8b8] text-xs md:text-sm font-mono tracking-widest hover:bg-[#ebe6de] transition-all duration-200 border border-2 border-[#d8d8d8] rounded-sm shadow-md hover:shadow-lg"
+                  >
+                    YES
+                  </button>
+
+                  {/* NO Button */}
+                  {isMobile ? (
+                    <button
+                      ref={noButtonRef as any}
+                      onClick={handleNoClick}
+                      className="scrapbook-button px-2 py-1 md:px-4 md:py-2 bg-[#ffc0cb] text-[#b8b8b8] text-xs md:text-sm font-mono tracking-widest hover:bg-[#ffb0bb] transition-all duration-200 border border-2 border-[#ffb0c0] rounded-sm shadow-md hover:shadow-lg"
+                    >
+                      NO
+                    </button>
+                  ) : (
+                    <button
+                      ref={noButtonRef as any}
+                      onClick={handleNoClick}
+                      style={{
+                        position: 'relative',
+                        transform: `translate(${noButtonX}px, ${noButtonY}px)`,
+                      }}
+                      className="scrapbook-button px-2 py-1 md:px-4 md:py-2 bg-[#ffc0cb] text-[#b8b8b8] text-xs md:text-sm font-mono tracking-widest hover:bg-[#ffb0bb] transition-all duration-200 border border-2 border-[#ffb0c0] rounded-sm shadow-md hover:shadow-lg"
+                    >
+                      NO
+                    </button>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
         {/* Scrapbook Paper */}
         {/* Outer corkboard background */}
         <div
@@ -501,131 +814,83 @@ export default function ValentinePage() {
             className="relative w-full max-w-3xl aspect-[4/3] cursor-grab active:cursor-grabbing rounded-lg overflow-hidden bg-transparent"
             style={{ boxSizing: 'border-box' }}
           >
-          {/* Polaroid Images */}
-          {images.map((image) => (
-            <div
-              key={image.id}
-              onMouseDown={(e) => handleImageMouseDown(e, image.id)}
-              onPointerDown={(e) => handleImageMouseDown(e, image.id)}
-              style={{
-                transform: `translate(${image.x}px, ${image.y}px) rotate(${image.rotation}deg) scale(${image.scale})`,
-                position: 'absolute',
-                cursor: draggedImageId === image.id ? 'grabbing' : 'grab',
-              }}
-              className="select-none"
-            >
-              <div className="w-16 md:w-40 bg-white rounded-sm shadow-lg hover:shadow-xl transition-shadow p-0.5 md:p-2">
-                <div className="w-full h-18 md:h-32 overflow-hidden">
+
+            {/* Polaroid Images */}
+            {images.map((image) => (
+              <div
+                key={image.id}
+                onMouseDown={(e) => handleImageMouseDown(e, image.id)}
+                onPointerDown={(e) => handleImageMouseDown(e, image.id)}
+                style={{
+                  transform: `translate(${image.x}px, ${image.y}px) rotate(${image.rotation}deg) scale(${image.scale})`,
+                  position: 'absolute',
+                  cursor: draggedImageId === image.id ? 'grabbing' : 'grab',
+                }}
+                className="select-none relative"
+              >
+                {/* Accessory (clip/pin/bow) */}
+                {image.accessory && !image.accessory.isFalling && (
                   <img
-                    src={image.src}
-                    alt={`Memory ${image.id}`}
-                    className="w-full h-full object-cover"
+                    src={image.accessory.src}
+                    alt="Accessory"
+                    className={`absolute -top-2 md:-top-3 left-1/2 -translate-x-1/2 w-6 md:w-10 h-6 md:h-10 object-contain pointer-events-none z-10 ${image.accessory.isAppearing ? 'accessory-appear' : ''
+                      }`}
                     draggable={false}
                   />
-                </div>
-                <div className="mt-0.5 md:mt-2 px-1 md:px-2 text-center">
-                  <p className="text-[8px] md:text-xs text-gray-400 font-semibold">Memory</p>
+                )}
+
+                {/* Falling accessory */}
+                {image.accessory && image.accessory.isFalling && (
+                  <img
+                    src={image.accessory.src}
+                    alt="Falling Accessory"
+                    className="absolute -top-2 md:-top-3 left-1/2 -translate-x-1/2 w-6 md:w-10 h-6 md:h-10 object-contain pointer-events-none z-10 accessory-fall"
+                    draggable={false}
+                  />
+                )}
+
+                <div className="w-16 md:w-40 bg-white rounded-sm shadow-lg hover:shadow-xl transition-shadow p-0.5 md:p-2 relative">
+                  <div className="w-full h-18 md:h-32 overflow-hidden">
+                    <img
+                      src={image.src}
+                      alt={`Memory ${image.id}`}
+                      className="w-full h-full object-cover"
+                      draggable={false}
+                    />
+                  </div>
+                  <div className="mt-0.5 md:mt-2 px-1 md:px-2 text-center">
+                    <p className="text-[8px] md:text-xs text-gray-400 font-semibold">Memory</p>
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
+            ))}
 
-          {/* Placed Stickers */}
-          {stickers.map((sticker) => (
-            <div
-              key={sticker.id}
-              onMouseDown={(e) => handlePlacedStickerMouseDown(e, sticker.id)}
-              onPointerDown={(e) => handlePlacedStickerMouseDown(e, sticker.id)}
-              style={{
-                transform: `translate(${sticker.x}px, ${sticker.y}px) rotate(${sticker.rotation}deg) scale(${sticker.scale})`,
-                position: 'absolute',
-                cursor: draggedStickerId === sticker.id ? 'grabbing' : 'grab',
-                touchAction: 'none',
-              }}
-              className="select-none"
-            >
-              <img
-                src={sticker.src}
-                alt="Sticker"
-                className="w-20 h-20 md:w-28 md:h-28 object-contain"
-                draggable={false}
-              />
-            </div>
-          ))}
-          </div>
-        </div>
-
-        {/* Question and Buttons */}
-        <div className="flex flex-col items-center gap-4 w-full max-w-2xl">
-          <h1 className="written-text animate-float text-center">
-            Will you be my Valentine?
-          </h1>
-
-          {playfulText && (
-            <p className="text-lg md:text-xl text-rose-500 font-semibold animate-heartbeat h-6">
-              {playfulText}
-            </p>
-          )}
-          {!playfulText && isMobile && noClickCount > 0 && (
-            <p className="text-lg md:text-xl text-rose-500 font-semibold h-6">
-              Come on, you know you want to...
-            </p>
-          )}
-
-          <div className="flex flex-col md:flex-row gap-6 md:gap-8 items-center justify-center w-full">
-            <div
-              ref={yesButtonRef as any}
-              onClick={handleYesClick}
-              style={{ transform: `scale(${yesScale})` }}
-              className="cursor-pointer hover:scale-110 transition-all duration-200 z-10"
-            >
-              <img
-                src="https://via.placeholder.com/200x200/FF69B4/ffffff?text=YES+%F0%9F%92%95"
-                alt="Yes"
-                className="w-32 md:w-40 h-32 md:h-40 object-cover rounded-full shadow-2xl border-4 border-white transform hover:rotate-3"
-                draggable={false}
-              />
-            </div>
-
-            {isMobile ? (
+            {/* Placed Stickers */}
+            {stickers.map((sticker) => (
               <div
-                ref={noButtonRef as any}
-                onClick={handleNoClick}
-                className="cursor-pointer hover:scale-110 transition-all duration-150"
-              >
-                <img
-                  src="https://via.placeholder.com/200x200/87CEEB/ffffff?text=NO+%F0%9F%98%9E"
-                  alt="No"
-                  className="w-24 md:w-32 h-24 md:h-32 object-cover shadow-lg border-white"
-                  draggable={false}
-                />
-              </div>
-            ) : (
-              <div
-                ref={noButtonRef as any}
-                onClick={handleNoClick}
+                key={sticker.id}
+                onMouseDown={(e) => handlePlacedStickerMouseDown(e, sticker.id)}
+                onPointerDown={(e) => handlePlacedStickerMouseDown(e, sticker.id)}
                 style={{
-                  position: 'relative',
-                  transform: `translate(${noButtonX}px, ${noButtonY}px)`,
+                  transform: `translate(${sticker.x}px, ${sticker.y}px) rotate(${sticker.rotation}deg) scale(${sticker.scale})`,
+                  position: 'absolute',
+                  cursor: draggedStickerId === sticker.id ? 'grabbing' : 'grab',
+                  touchAction: 'none',
                 }}
-                className="cursor-pointer hover:scale-110 transition-all duration-150"
+                className="select-none"
               >
                 <img
-                  src="https://via.placeholder.com/200x200/87CEEB/ffffff?text=NO+%F0%9F%98%9E"
-                  alt="No"
-                  className="w-24 md:w-32 h-24 md:h-32 object-cover rounded-full shadow-lg border-4 border-white transform hover:-rotate-3"
+                  src={sticker.src}
+                  alt="Sticker"
+                  className="w-20 h-20 md:w-28 md:h-28 object-contain"
                   draggable={false}
                 />
               </div>
-            )}
+            ))}
           </div>
-
-          {isMobile && noClickCount === 0 && (
-            <p className="text-center text-rose-400 text-sm font-semibold">
-              Tap the buttons to respond!
-            </p>
-          )}
         </div>
+
+
       </div>
 
       {/* Desktop Sticker Panel - Scrapbook Style */}
