@@ -143,12 +143,20 @@ export default function ValentinePage() {
           y: 50 + Math.floor(index / 3) * 220,
           rotation: (Math.random() - 0.5) * 20,
           scale: 0.7 + Math.random() * 0.2,
-          accessory: {
-            src: getRandomAccessory(),
-            isFalling: false,
-            isAppearing: true,
-          },
+          accessory: undefined,
         }))
+        
+        // Initialize accessories after images are set (client-side only)
+        setTimeout(() => {
+          setImages(prevImages => prevImages.map(img => ({
+            ...img,
+            accessory: img.accessory || {
+              src: getRandomAccessory(),
+              isFalling: false,
+              isAppearing: true,
+            },
+          })))
+        }, 100)
         setImages(scrapbookImages)
       } catch (e) {
         console.error('Failed to load images', e)
