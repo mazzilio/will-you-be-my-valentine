@@ -224,7 +224,7 @@ export default function HelloPage() {
               <div className="w-4 h-4 rounded-full bg-[#f9e65c] border-2 border-[#c7b749]"></div>
               <div className="w-4 h-4 rounded-full bg-[#5cdb5c] border-2 border-[#49af49]"></div>
             </div>
-            {/* Title */}
+            {/* Upload Photos Title */}
             <h2 className="text-sm md:text-3xl font-mono tracking-widest text-[#2d1f3d] flex-1 text-center -ml-8 md:-ml-16">
               UPLOAD PHOTOS
             </h2>
