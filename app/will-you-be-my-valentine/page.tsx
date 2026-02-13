@@ -728,7 +728,7 @@ export default function ValentinePage() {
               </div>
 
               {/* Inner Content Box */}
-              <div className="bg-white border-2 border-[#a8a8a8] rounded-sm p-3 m-2">
+              <div className="bg-white border-2 border-[#a8a8a8] rounded-sm pb-3 m-2">
                 {/* Letter Image */}
                 <div className="flex justify-center">
                   <img
