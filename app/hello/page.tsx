@@ -84,104 +84,113 @@ export default function HelloPage() {
     <div 
       className="min-h-screen flex items-center justify-center p-4 relative overflow-hidden"
       style={{
-        background: 'linear-gradient(135deg, #FFF8DC 0%, #FFE4E1 50%, #FFEFD5 100%)',
-        backgroundImage: `
-          repeating-linear-gradient(0deg, transparent, transparent 30px, rgba(200,200,200,0.1) 30px, rgba(200,200,200,0.1) 31px),
-          repeating-linear-gradient(90deg, transparent, transparent 30px, rgba(200,200,200,0.1) 30px, rgba(200,200,200,0.1) 31px)
-        `
+        backgroundImage: `url('/bg/paper1.jpg')`,
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        backgroundRepeat: 'no-repeat',
+        backgroundBlendMode: 'normal',
+        filter: 'brightness(0.97) saturate(0.95)'
       }}
     >
       {/* Decorative sticker elements - scattered across entire page */}
       <img 
         src="/stickers/flower.png" 
         alt="" 
-        className="absolute max-w-[70px] opacity-20 sticker-float z-0"
+        className="absolute max-w-[80px] opacity-60 sticker-float z-0"
         style={{ top: '5%', left: '3%', '--rotate-start': '12deg', '--duration': '6s', '--delay': '0s' } as any}
       />
       <img 
         src="/stickers/cats.png" 
         alt="" 
-        className="absolute max-w-[85px] opacity-20 sticker-wiggle z-0"
+        className="absolute max-w-[90px] opacity-60 sticker-wiggle z-0"
         style={{ top: '12%', right: '5%', '--rotate-start': '-6deg', '--duration': '5s', '--delay': '1s' } as any}
       />
       <img 
         src="/stickers/star.png" 
         alt="" 
-        className="absolute max-w-[65px] opacity-20 sticker-float z-0"
+        className="absolute max-w-[72px] opacity-60 sticker-float z-0"
         style={{ bottom: '15%', left: '8%', '--rotate-start': '-12deg', '--duration': '7s', '--delay': '2s' } as any}
       />
       <img 
         src="/stickers/flower1.png" 
         alt="" 
-        className="absolute max-w-[80px] opacity-20 sticker-wiggle z-0"
+        className="absolute max-w-[88px] opacity-60 sticker-wiggle z-0"
         style={{ bottom: '8%', right: '4%', '--rotate-start': '6deg', '--duration': '6.5s', '--delay': '0.5s' } as any}
       />
       <img 
         src="/stickers/cherry.png" 
         alt="" 
-        className="absolute max-w-[60px] opacity-20 sticker-float z-0"
+        className="absolute max-w-[70px] opacity-60 sticker-float z-0"
         style={{ top: '48%', left: '2%', '--rotate-start': '-3deg', '--duration': '5.5s', '--delay': '1.5s' } as any}
       />
       <img 
         src="/stickers/strawberry.png" 
         alt="" 
-        className="absolute max-w-[68px] opacity-20 sticker-wiggle z-0"
+        className="absolute max-w-[78px] opacity-60 sticker-wiggle z-0"
         style={{ top: '25%', right: '12%', '--rotate-start': '12deg', '--duration': '6s', '--delay': '2.5s' } as any}
       />
       <img 
         src="/stickers/miffy.png" 
         alt="" 
-        className="absolute max-w-[72px] opacity-20 sticker-float z-0"
+        className="absolute max-w-[82px] opacity-60 sticker-float z-0"
         style={{ bottom: '32%', right: '3%', '--rotate-start': '-6deg', '--duration': '7s', '--delay': '1s' } as any}
       />
       <img 
         src="/stickers/star1.png" 
         alt="" 
-        className="absolute max-w-[58px] opacity-20 sticker-wiggle z-0"
+        className="absolute max-w-[68px] opacity-60 sticker-wiggle z-0"
         style={{ top: '65%', left: '6%', '--rotate-start': '25deg', '--duration': '5s', '--delay': '0s' } as any}
       />
       <img 
-        src="/stickers/flower2.png" 
+        src="/stickers/twig.png" 
         alt="" 
-        className="absolute max-w-[55px] opacity-20 sticker-float z-0"
+        className="absolute max-w-[62px] opacity-60 sticker-float z-0"
         style={{ top: '38%', right: '18%', '--rotate-start': '-15deg', '--duration': '6.5s', '--delay': '3s' } as any}
       />
       <img 
-        src="/stickers/hearts.png" 
+        src="/stickers/star1.png" 
         alt="" 
-        className="absolute max-w-[63px] opacity-20 sticker-wiggle z-0"
+        className="absolute max-w-[72px] opacity-60 sticker-wiggle z-0"
         style={{ bottom: '42%', left: '15%', '--rotate-start': '8deg', '--duration': '6s', '--delay': '2s' } as any}
       />
       <img 
-        src="/stickers/heart1.png" 
+        src="/stickers/star.png" 
         alt="" 
-        className="absolute max-w-[50px] opacity-20 sticker-float z-0"
+        className="absolute max-w-[60px] opacity-60 sticker-float z-0"
         style={{ top: '78%', right: '22%', '--rotate-start': '-25deg', '--duration': '7s', '--delay': '0.5s' } as any}
       />
       <img 
-        src="/stickers/star2.png" 
+        src="/stickers/star.png" 
         alt="" 
-        className="absolute max-w-[56px] opacity-20 sticker-wiggle z-0"
+        className="absolute max-w-[64px] opacity-60 sticker-wiggle z-0"
         style={{ bottom: '55%', left: '22%', '--rotate-start': '35deg', '--duration': '5.5s', '--delay': '1.5s' } as any}
       />
       <img 
         src="/stickers/flower.png" 
         alt="" 
-        className="absolute max-w-[62px] opacity-20 sticker-float z-0"
+        className="absolute max-w-[72px] opacity-60 sticker-float z-0"
         style={{ top: '90%', left: '45%', '--rotate-start': '-18deg', '--duration': '6s', '--delay': '2.5s' } as any}
       />
       <img 
         src="/stickers/star.png" 
         alt="" 
-        className="absolute max-w-[54px] opacity-20 sticker-wiggle z-0"
+        className="absolute max-w-[70px] opacity-60 sticker-wiggle z-0"
         style={{ top: '3%', left: '50%', '--rotate-start': '22deg', '--duration': '7s', '--delay': '1s' } as any}
       />
       <img 
         src="/stickers/cherry.png" 
         alt="" 
-        className="absolute max-w-[58px] opacity-20 sticker-float z-0"
+        className="absolute max-w-[72px] opacity-60 sticker-float z-0"
         style={{ bottom: '68%', right: '35%', '--rotate-start': '-8deg', '--duration': '5.5s', '--delay': '3s' } as any}
       />
+
+      {/* Additional stickers to fill the page */}
+      <img src="/stickers/apple.png" alt="" className="absolute max-w-[76px] opacity-60 sticker-float z-0" style={{ left: '15%', top: '30%', '--rotate-start': '-10deg', '--duration': '6s', '--delay': '0.8s' } as any} />
+      <img src="/stickers/note.png" alt="" className="absolute max-w-[64px] opacity-60 sticker-wiggle z-0" style={{ right: '18%', top: '40%', '--rotate-start': '8deg', '--duration': '5.5s', '--delay': '1.2s' } as any} />
+      <img src="/stickers/ticket.png" alt="" className="absolute max-w-[70px] opacity-60 sticker-float z-0" style={{ left: '5%', bottom: '25%', '--rotate-start': '12deg', '--duration': '6.2s', '--delay': '2s' } as any} />
+      <img src="/stickers/twig.png" alt="" className="absolute max-w-[60px] opacity-60 sticker-wiggle z-0" style={{ right: '8%', bottom: '20%', '--rotate-start': '-6deg', '--duration': '6.7s', '--delay': '1.6s' } as any} />
+      <img src="/stickers/star1.png" alt="" className="absolute max-w-[68px] opacity-60 sticker-float z-0" style={{ left: '30%', bottom: '10%', '--rotate-start': '6deg', '--duration': '7s', '--delay': '0.6s' } as any} />
+      <img src="/stickers/strawberry.png" alt="" className="absolute max-w-[76px] opacity-60 sticker-wiggle z-0" style={{ left: '50%', top: '18%', '--rotate-start': '14deg', '--duration': '6.1s', '--delay': '1.4s' } as any} />
 
       <div className="max-w-3xl w-full text-center space-y-8 relative z-10">
         {/* Title with handwritten style */}
