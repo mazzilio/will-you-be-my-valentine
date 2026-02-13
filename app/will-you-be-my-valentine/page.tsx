@@ -492,7 +492,7 @@ export default function ValentinePage() {
 	useEffect(() => {
 		const timer = setTimeout(() => {
 			setShowAlert(true);
-		}, 20000);
+		}, 10000);
 		return () => clearTimeout(timer);
 	}, []);
 
