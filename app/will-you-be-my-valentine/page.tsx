@@ -744,18 +744,6 @@ export default function ValentinePage() {
                   will you be my valentine?
                 </p>
 
-                {/* Playful Text */}
-                {playfulText && (
-                  <p className="text-center text-xs text-[#ffc0cb] font-mono animate-heartbeat mb-2">
-                    {playfulText}
-                  </p>
-                )}
-                {!playfulText && isMobile && noClickCount > 0 && (
-                  <p className="text-center text-xs text-[#ffc0cb] font-mono mb-2">
-                    Come on, you know you want to...
-                  </p>
-                )}
-
                 {/* Buttons */}
                 <div className="flex flex-row gap-2 items-center justify-center w-full">
                   {/* YES Button */}
