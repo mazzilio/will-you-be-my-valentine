@@ -2,12 +2,12 @@
 
 import { useState, useEffect, useRef } from 'react'
 
-const valentineImages = [
-  'https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=500&h=500&fit=crop',
-  'https://images.unsplash.com/photo-1516062423079-7ca13cdc7f5a?w=500&h=500&fit=crop',
-  'https://images.unsplash.com/photo-1518764222651-44a8bd0df309?w=500&h=500&fit=crop',
-  'https://images.unsplash.com/photo-1523889052226-36bda360fada?w=500&h=500&fit=crop',
-  'https://images.unsplash.com/photo-1508748593623-7fc7a38a0c45?w=500&h=500&fit=crop',
+const scrapbookImages = [
+  { src: 'https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=300&h=300&fit=crop', rotation: -8, scale: 0.8, wiggle: true },
+  { src: 'https://images.unsplash.com/photo-1516062423079-7ca13cdc7f5a?w=300&h=300&fit=crop', rotation: 5, scale: 0.7, wiggle: false },
+  { src: 'https://images.unsplash.com/photo-1518764222651-44a8bd0df309?w=300&h=300&fit=crop', rotation: -12, scale: 0.75, wiggle: true },
+  { src: 'https://images.unsplash.com/photo-1523889052226-36bda360fada?w=300&h=300&fit=crop', rotation: 8, scale: 0.65, wiggle: false },
+  { src: 'https://images.unsplash.com/photo-1508748593623-7fc7a38a0c45?w=300&h=300&fit=crop', rotation: -5, scale: 0.8, wiggle: true },
 ]
 
 const playfulTexts = ['are you sure?', '>:(', 'no u', 'come on... 💕', 'pretty please?']
@@ -235,8 +235,14 @@ export default function Page() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-950 via-pink-900 to-rose-800 flex flex-col items-center justify-center p-4 md:p-8">
+    <div className="min-h-screen bg-gradient-to-br from-amber-50 via-rose-50 to-pink-100 flex flex-col items-center justify-center p-4 md:p-8 relative overflow-hidden">
       <FloatingHearts hearts={hearts} />
+      
+      {/* Decorative scrapbook elements */}
+      <div className="absolute top-10 left-8 opacity-30 text-rose-200 text-6xl">✿</div>
+      <div className="absolute bottom-20 right-12 opacity-25 text-rose-300 text-5xl">♥</div>
+      <div className="absolute top-1/3 right-10 opacity-20 text-pink-300 text-4xl">✧</div>
+      
       <style>{`
         @keyframes float {
           0%, 100% { transform: translateY(0px); }
@@ -248,6 +254,13 @@ export default function Page() {
           25% { transform: scale(1.1); }
           50% { transform: scale(1); }
         }
+
+        @keyframes wiggle {
+          0%, 100% { transform: rotate(0deg) translateY(0px); }
+          25% { transform: rotate(1deg) translateY(-2px); }
+          50% { transform: rotate(-1deg) translateY(-4px); }
+          75% { transform: rotate(0.5deg) translateY(-2px); }
+        }
         
         .animate-float {
           animation: float 3s ease-in-out infinite;
@@ -257,8 +270,14 @@ export default function Page() {
           animation: heartbeat 1.5s ease-in-out infinite;
         }
 
-        .glow-text {
-          text-shadow: 0 0 20px rgba(236, 72, 153, 0.5);
+        .animate-wiggle {
+          animation: wiggle 2s ease-in-out infinite;
+        }
+
+        .scrapbook-image {
+          filter: drop-shadow(2px 4px 6px rgba(0, 0, 0, 0.1));
+          border: 3px solid white;
+          background: white;
         }
       `}</style>
 
@@ -266,65 +285,85 @@ export default function Page() {
         ref={containerRef}
         className="flex flex-col items-center justify-center gap-8 md:gap-12 max-w-2xl w-full"
       >
-        {/* Rotating Images */}
-        <div className="relative h-64 md:h-80 w-64 md:w-80">
-          <div className="absolute inset-0 bg-gradient-to-br from-pink-400 to-rose-400 rounded-3xl blur-2xl opacity-50 animate-pulse" />
-          <div className="relative h-full w-full rounded-3xl overflow-hidden shadow-2xl border-4 border-pink-300">
-            <img
-              src={valentineImages[currentImageIndex]}
-              alt="Valentine"
-              className="w-full h-full object-cover transition-opacity duration-500"
-            />
-          </div>
+        {/* Scrapbook Image Grid */}
+        <div className="relative w-full max-w-2xl h-80 md:h-96 mb-8">
+          {scrapbookImages.map((image, index) => (
+            <div
+              key={index}
+              style={{
+                transform: `rotate(${image.rotation}deg) scale(${image.scale})`,
+                position: 'absolute',
+                top: `${20 + (index % 3) * 25}%`,
+                left: `${15 + (index % 4) * 22}%`,
+              }}
+              className={`scrapbook-image h-40 md:h-48 w-40 md:w-48 overflow-hidden rounded-lg ${image.wiggle ? 'animate-wiggle' : ''}`}
+            >
+              <img
+                src={image.src}
+                alt={`Valentine memory ${index + 1}`}
+                className="w-full h-full object-cover"
+              />
+            </div>
+          ))}
         </div>
 
         {/* Main Question */}
         <div className="text-center space-y-6 md:space-y-8">
-          <h1 className="text-4xl md:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-pink-300 via-rose-300 to-pink-300 glow-text animate-float">
+          <h1 className="text-4xl md:text-6xl font-bold text-rose-600 animate-float" style={{ textShadow: '2px 2px 0px rgba(0,0,0,0.1)' }}>
             Will you be my Valentine?
           </h1>
 
           {/* Playful Text */}
           {playfulText && (
-            <p className="text-xl md:text-2xl text-pink-200 font-semibold animate-heartbeat h-8">
+            <p className="text-xl md:text-2xl text-rose-500 font-semibold animate-heartbeat h-8">
               {playfulText}
             </p>
           )}
           {!playfulText && isMobile && noClickCount > 0 && (
-            <p className="text-xl md:text-2xl text-pink-200 font-semibold h-8">
+            <p className="text-xl md:text-2xl text-rose-500 font-semibold h-8">
               Come on, you know you want to... 💕
             </p>
           )}
         </div>
 
         {/* Buttons */}
-        <div className="flex flex-col md:flex-row gap-6 md:gap-8 items-center justify-center w-full relative h-32 md:h-24">
+        <div className="flex flex-col md:flex-row gap-6 md:gap-8 items-center justify-center w-full">
           {/* Yes Button */}
           <button
             ref={yesButtonRef}
             onClick={handleYesClick}
             style={{ transform: `scale(${yesScale})` }}
-            className="px-8 md:px-12 py-3 md:py-4 bg-gradient-to-r from-pink-400 to-rose-400 hover:from-pink-500 hover:to-rose-500 text-white font-bold text-lg md:text-2xl rounded-full shadow-lg hover:shadow-2xl transition-all duration-200 cursor-pointer transform hover:scale-105 z-10"
+            className="px-8 md:px-12 py-3 md:py-4 bg-gradient-to-r from-rose-300 to-pink-300 hover:from-rose-400 hover:to-pink-400 text-rose-900 font-bold text-lg md:text-2xl rounded-full shadow-lg hover:shadow-2xl transition-all duration-200 cursor-pointer hover:scale-105 z-10 border-2 border-rose-400"
           >
             Yes 💕
           </button>
 
-          {/* No Button */}
-          <button
-            ref={noButtonRef}
-            onClick={handleNoClick}
-            style={{
-              transform: `translate(${noButtonX}px, ${noButtonY}px)`,
-            }}
-            className="px-6 md:px-10 py-2 md:py-3 bg-gradient-to-r from-slate-500 to-slate-600 hover:from-slate-600 hover:to-slate-700 text-white font-bold text-lg md:text-xl rounded-full shadow-lg hover:shadow-xl transition-all duration-150 cursor-pointer absolute md:static"
-          >
-            No
-          </button>
+          {/* No Button - Desktop Only Absolute, Mobile Static */}
+          {isMobile ? (
+            <button
+              ref={noButtonRef}
+              onClick={handleNoClick}
+              className="px-6 md:px-10 py-2 md:py-3 bg-neutral-400 hover:bg-neutral-500 text-white font-bold text-lg md:text-xl rounded-full shadow-lg hover:shadow-xl transition-all duration-150 cursor-pointer border-2 border-neutral-500"
+            >
+              No
+            </button>
+          ) : (
+            <button
+              ref={noButtonRef}
+              onClick={handleNoClick}
+              style={{
+                transform: `translate(${noButtonX}px, ${noButtonY}px)`,
+              }}
+              className="fixed px-6 md:px-10 py-2 md:py-3 bg-neutral-400 hover:bg-neutral-500 text-white font-bold text-lg md:text-xl rounded-full shadow-lg hover:shadow-xl transition-all duration-150 cursor-pointer border-2 border-neutral-500"
+            >
+              No
+            </button>
+          )}
         </div>
 
         {/* Mobile Instructions */}
         {isMobile && noClickCount === 0 && (
-          <p className="text-center text-pink-200 text-sm md:text-base mt-8">
+          <p className="text-center text-rose-400 text-sm md:text-base mt-8 font-semibold">
             Tap the buttons to respond! 💕
           </p>
         )}
