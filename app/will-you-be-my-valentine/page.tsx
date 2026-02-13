@@ -555,73 +555,115 @@ export default function ValentinePage() {
           </div>
         </div>
 
-        {/* Question and Buttons */}
-        <div className="flex flex-col items-center gap-4 w-full max-w-2xl">
-          <h1 className="written-text animate-float text-center">
-            Will you be my Valentine?
-          </h1>
-
-          {playfulText && (
-            <p className="text-lg md:text-xl text-rose-500 font-semibold animate-heartbeat h-6">
-              {playfulText}
-            </p>
-          )}
-          {!playfulText && isMobile && noClickCount > 0 && (
-            <p className="text-lg md:text-xl text-rose-500 font-semibold h-6">
-              Come on, you know you want to...
-            </p>
-          )}
-
-          <div className="flex flex-col md:flex-row gap-6 md:gap-8 items-center justify-center w-full">
-            <div
-              ref={yesButtonRef as any}
-              onClick={handleYesClick}
-              style={{ transform: `scale(${yesScale})` }}
-              className="cursor-pointer hover:scale-110 transition-all duration-200 z-10"
-            >
-              <img
-                src="https://via.placeholder.com/200x200/FF69B4/ffffff?text=YES+%F0%9F%92%95"
-                alt="Yes"
-                className="w-32 md:w-40 h-32 md:h-40 object-cover rounded-full shadow-2xl border-4 border-white transform hover:rotate-3"
-                draggable={false}
-              />
+        {/* Question and Buttons - Alert Style */}
+        <div className="flex flex-col items-center gap-4 w-full max-w-2xl px-4">
+          {/* Alert Dialog Box */}
+          <div className="w-full max-w-lg bg-[#f5f0e8] border-4 border-[#a8a8a8] rounded-sm shadow-2xl p-6 md:p-8">
+            {/* Alert Header */}
+            <div className="text-center mb-6">
+              <h2 className="text-3xl md:text-4xl font-mono tracking-widest text-[#ffc0cb] mb-4">
+                Alert
+              </h2>
             </div>
 
-            {isMobile ? (
-              <div
-                ref={noButtonRef as any}
-                onClick={handleNoClick}
-                className="cursor-pointer hover:scale-110 transition-all duration-150"
-              >
-                <img
-                  src="https://via.placeholder.com/200x200/87CEEB/ffffff?text=NO+%F0%9F%98%9E"
-                  alt="No"
-                  className="w-24 md:w-32 h-24 md:h-32 object-cover shadow-lg border-white"
-                  draggable={false}
-                />
+            {/* Inner Content Box */}
+            <div className="bg-white border-2 border-[#a8a8a8] rounded-sm p-6 md:p-8">
+              {/* Envelope Icon */}
+              <div className="flex justify-center mb-6">
+                <div className="relative">
+                  <svg 
+                    width="100" 
+                    height="80" 
+                    viewBox="0 0 100 80" 
+                    className="animate-float"
+                  >
+                    <rect 
+                      x="5" 
+                      y="15" 
+                      width="90" 
+                      height="60" 
+                      rx="8" 
+                      fill="#ffc0cb" 
+                      stroke="#ffb0c0" 
+                      strokeWidth="2"
+                    />
+                    <path 
+                      d="M 5 15 L 50 50 L 95 15" 
+                      fill="none" 
+                      stroke="white" 
+                      strokeWidth="3" 
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                    <path 
+                      d="M 5 15 L 50 50 L 95 15" 
+                      fill="none" 
+                      stroke="#ffb0c0" 
+                      strokeWidth="2" 
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </div>
               </div>
-            ) : (
-              <div
-                ref={noButtonRef as any}
-                onClick={handleNoClick}
-                style={{
-                  position: 'relative',
-                  transform: `translate(${noButtonX}px, ${noButtonY}px)`,
-                }}
-                className="cursor-pointer hover:scale-110 transition-all duration-150"
-              >
-                <img
-                  src="https://via.placeholder.com/200x200/87CEEB/ffffff?text=NO+%F0%9F%98%9E"
-                  alt="No"
-                  className="w-24 md:w-32 h-24 md:h-32 object-cover rounded-full shadow-lg border-4 border-white transform hover:-rotate-3"
-                  draggable={false}
-                />
+
+              {/* Question Text */}
+              <p className="text-center text-xl md:text-2xl font-mono tracking-wide text-[#b8b8b8] mb-8">
+                read your message?
+              </p>
+
+              {/* Playful Text */}
+              {playfulText && (
+                <p className="text-center text-base md:text-lg text-[#ffc0cb] font-mono animate-heartbeat mb-4">
+                  {playfulText}
+                </p>
+              )}
+              {!playfulText && isMobile && noClickCount > 0 && (
+                <p className="text-center text-base md:text-lg text-[#ffc0cb] font-mono mb-4">
+                  Come on, you know you want to...
+                </p>
+              )}
+
+              {/* Buttons */}
+              <div className="flex flex-row gap-4 items-center justify-center w-full">
+                {/* YES Button */}
+                <button
+                  ref={yesButtonRef as any}
+                  onClick={handleYesClick}
+                  style={{ transform: `scale(${yesScale})` }}
+                  className="scrapbook-button px-8 py-4 md:px-12 md:py-5 bg-[#f5f0e8] text-[#b8b8b8] text-xl md:text-2xl font-mono tracking-widest hover:bg-[#ebe6de] transition-all duration-200 border-2 border-[#d8d8d8] rounded-sm shadow-md hover:shadow-lg"
+                >
+                  YES
+                </button>
+
+                {/* NO Button */}
+                {isMobile ? (
+                  <button
+                    ref={noButtonRef as any}
+                    onClick={handleNoClick}
+                    className="scrapbook-button px-8 py-4 md:px-12 md:py-5 bg-[#ffc0cb] text-[#b8b8b8] text-xl md:text-2xl font-mono tracking-widest hover:bg-[#ffb0bb] transition-all duration-200 border-2 border-[#ffb0c0] rounded-sm shadow-md hover:shadow-lg"
+                  >
+                    NO
+                  </button>
+                ) : (
+                  <button
+                    ref={noButtonRef as any}
+                    onClick={handleNoClick}
+                    style={{
+                      position: 'relative',
+                      transform: `translate(${noButtonX}px, ${noButtonY}px)`,
+                    }}
+                    className="scrapbook-button px-8 py-4 md:px-12 md:py-5 bg-[#ffc0cb] text-[#b8b8b8] text-xl md:text-2xl font-mono tracking-widest hover:bg-[#ffb0bb] transition-all duration-200 border-2 border-[#ffb0c0] rounded-sm shadow-md hover:shadow-lg"
+                  >
+                    NO
+                  </button>
+                )}
               </div>
-            )}
+            </div>
           </div>
 
           {isMobile && noClickCount === 0 && (
-            <p className="text-center text-rose-400 text-sm font-semibold">
+            <p className="text-center text-rose-400 text-sm font-mono">
               Tap the buttons to respond!
             </p>
           )}
