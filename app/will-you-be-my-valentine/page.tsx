@@ -317,7 +317,24 @@ export default function ValentinePage() {
   }, [isMobile, lastHeartTime])
 
   const handleNoClick = () => {
-    router.push('/no')
+    if (isMobile) {
+      setNoClickCount((prev) => prev + 1)
+      setYesScale(1.5 + noClickCount * 0.5)
+
+      if (yesButtonRef.current) {
+        const rect = yesButtonRef.current.getBoundingClientRect()
+        const centerX = rect.left + rect.width / 2
+        const centerY = rect.top + rect.height / 2
+
+        for (let i = 0; i < 5; i++) {
+          setTimeout(() => {
+            createHeart(centerX, centerY)
+          }, i * 50)
+        }
+      }
+    } else {
+      router.push('/no')
+    }
   }
 
   const handleYesClick = () => {
