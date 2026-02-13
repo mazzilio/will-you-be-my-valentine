@@ -123,16 +123,12 @@ export default function ValentinePage() {
   const [showAlert, setShowAlert] = useState(false)
   const [imagesMoved, setImagesMoved] = useState(0)
   const [stickersAdded, setStickersAdded] = useState(0)
-  const [alertPosition, setAlertPosition] = useState({ x: 0, y: 0 })
-  const [isDraggingAlert, setIsDraggingAlert] = useState(false)
-  const [alertDragOffset, setAlertDragOffset] = useState({ x: 0, y: 0 })
   const noButtonRef = useRef<HTMLButtonElement>(null)
   const yesButtonRef = useRef<HTMLButtonElement>(null)
   const heartIdRef = useRef(0)
   const imagesContainerRef = useRef<HTMLDivElement>(null)
   const positionsAdjustedRef = useRef(false)
   const stickerCountRef = useRef(0)
-  const alertRef = useRef<HTMLDivElement>(null)
 
   // Load images from localStorage
   useEffect(() => {
@@ -306,29 +302,7 @@ export default function ValentinePage() {
     }
   }
 
-  // Handle alert dragging
-  const handleAlertMouseDown = (e: React.MouseEvent) => {
-    if ((e.target as HTMLElement).closest('button')) return
-    e.preventDefault()
-    setIsDraggingAlert(true)
-    if (alertRef.current) {
-      const rect = alertRef.current.getBoundingClientRect()
-      setAlertDragOffset({
-        x: e.clientX - rect.left,
-        y: e.clientY - rect.top,
-      })
-    }
-  }
-
   const handleMouseMove = (e: React.MouseEvent) => {
-    if (isDraggingAlert && imagesContainerRef.current) {
-      const container = imagesContainerRef.current.getBoundingClientRect()
-      setAlertPosition({
-        x: e.clientX - container.left - alertDragOffset.x,
-        y: e.clientY - container.top - alertDragOffset.y,
-      })
-    }
-
     if (draggedImageId && imagesContainerRef.current && !answered) {
       const container = imagesContainerRef.current.getBoundingClientRect()
       setImages(images.map(img =>
@@ -371,7 +345,6 @@ export default function ValentinePage() {
     
     setDraggedImageId(null)
     setDraggedStickerId(null)
-    setIsDraggingAlert(false)
   }
   
   // Show alert after user has moved 3 images or added 3 stickers
@@ -743,38 +716,10 @@ export default function ValentinePage() {
           </div>
         )}
         
-        {/* Scrapbook Paper */}
-        {/* Outer corkboard background */}
-        <div
-          className="w-full max-w-4xl flex items-center justify-center"
-          style={{
-            backgroundImage: `url('/bg/corkboard.png')`,
-            backgroundSize: 'contain',
-            backgroundPosition: 'center',
-            backgroundRepeat: 'no-repeat',
-            padding: '24px',
-          }}
-        >
-          {/* Inner board area (smaller than corkboard) - this is the interactive surface */}
-          <div
-            ref={imagesContainerRef}
-            className="relative w-full max-w-3xl aspect-[4/3] cursor-grab active:cursor-grabbing rounded-lg overflow-hidden bg-transparent"
-            style={{ boxSizing: 'border-box' }}
-          >
-          
-          {/* Alert Dialog - Positioned on corkboard */}
-          {showAlert && !answered && (
-            <div 
-              ref={alertRef}
-              onMouseDown={handleAlertMouseDown}
-              className="absolute z-50 bg-[#f5f0e8] border-4 border-[#a8a8a8] rounded-sm shadow-2xl animate-scale-in cursor-move"
-              style={{
-                width: '280px',
-                left: alertPosition.x || '50%',
-                top: alertPosition.y || '50%',
-                transform: alertPosition.x ? 'none' : 'translate(-50%, -50%)',
-              }}
-            >
+        {/* Alert Dialog - Positioned above corkboard */}
+        {showAlert && !answered && (
+          <div className="mb-4 animate-scale-in flex justify-center">
+            <div className="bg-[#f5f0e8] border-4 border-[#a8a8a8] rounded-sm shadow-2xl w-[280px]">
               {/* Alert Header */}
               <div className="text-center py-2 px-3 border-b-2 border-[#a8a8a8]">
                 <h2 className="text-xl font-mono tracking-widest text-[#ffc0cb]">
@@ -803,8 +748,8 @@ export default function ValentinePage() {
                 {playfulText && (
                   <p className="text-center text-xs text-[#ffc0cb] font-mono animate-heartbeat mb-2">
                     {playfulText}
-                    </p>
-                  )}
+                  </p>
+                )}
                 {!playfulText && isMobile && noClickCount > 0 && (
                   <p className="text-center text-xs text-[#ffc0cb] font-mono mb-2">
                     Come on, you know you want to...
@@ -848,7 +793,27 @@ export default function ValentinePage() {
                 </div>
               </div>
             </div>
-          )}
+          </div>
+        )}
+        
+        {/* Scrapbook Paper */}
+        {/* Outer corkboard background */}
+        <div
+          className="w-full max-w-4xl flex items-center justify-center"
+          style={{
+            backgroundImage: `url('/bg/corkboard.png')`,
+            backgroundSize: 'contain',
+            backgroundPosition: 'center',
+            backgroundRepeat: 'no-repeat',
+            padding: '24px',
+          }}
+        >
+          {/* Inner board area (smaller than corkboard) - this is the interactive surface */}
+          <div
+            ref={imagesContainerRef}
+            className="relative w-full max-w-3xl aspect-[4/3] cursor-grab active:cursor-grabbing rounded-lg overflow-hidden bg-transparent"
+            style={{ boxSizing: 'border-box' }}
+          >
           
           {/* Polaroid Images */}
           {images.map((image) => (
