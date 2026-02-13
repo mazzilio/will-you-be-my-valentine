@@ -95,42 +95,74 @@ export default function HelloPage() {
       <img 
         src="/stickers/flower.png" 
         alt="" 
-        className="absolute top-10 left-10 w-16 h-16 opacity-30 transform rotate-12"
+        className="absolute max-w-[80px] opacity-30 transform rotate-12"
+        style={{ top: '8%', left: '5%' }}
       />
       <img 
         src="/stickers/cats.png" 
         alt="" 
-        className="absolute top-20 right-20 w-20 h-20 opacity-30 transform -rotate-6"
+        className="absolute max-w-[90px] opacity-30 transform -rotate-6"
+        style={{ top: '15%', right: '8%' }}
       />
       <img 
         src="/stickers/star.png" 
         alt="" 
-        className="absolute bottom-20 left-20 w-16 h-16 opacity-30 transform -rotate-12"
+        className="absolute max-w-[70px] opacity-30 transform -rotate-12"
+        style={{ bottom: '18%', left: '12%' }}
       />
       <img 
         src="/stickers/flower1.png" 
         alt="" 
-        className="absolute bottom-10 right-10 w-20 h-20 opacity-30 transform rotate-6"
+        className="absolute max-w-[85px] opacity-30 transform rotate-6"
+        style={{ bottom: '12%', right: '6%' }}
       />
       <img 
         src="/stickers/cherry.png" 
         alt="" 
-        className="absolute top-1/2 left-5 w-14 h-14 opacity-20 transform -rotate-3"
+        className="absolute max-w-[65px] opacity-20 transform -rotate-3"
+        style={{ top: '52%', left: '3%' }}
       />
       <img 
         src="/stickers/strawberry.png" 
         alt="" 
-        className="absolute top-1/3 right-10 w-14 h-14 opacity-20 transform rotate-12"
+        className="absolute max-w-[70px] opacity-20 transform rotate-12"
+        style={{ top: '28%', right: '15%' }}
       />
       <img 
         src="/stickers/miffy.png" 
         alt="" 
-        className="absolute bottom-1/3 right-5 w-16 h-16 opacity-25 transform -rotate-6"
+        className="absolute max-w-[75px] opacity-25 transform -rotate-6"
+        style={{ bottom: '35%', right: '4%' }}
       />
       <img 
         src="/stickers/star1.png" 
         alt="" 
-        className="absolute top-2/3 left-16 w-12 h-12 opacity-20 transform rotate-45"
+        className="absolute max-w-[60px] opacity-20 transform rotate-45"
+        style={{ top: '68%', left: '8%' }}
+      />
+      <img 
+        src="/stickers/flower2.png" 
+        alt="" 
+        className="absolute max-w-[55px] opacity-25 transform rotate-[-15deg]"
+        style={{ top: '42%', right: '22%' }}
+      />
+      <img 
+        src="/stickers/hearts.png" 
+        alt="" 
+        className="absolute max-w-[65px] opacity-20 transform rotate-[8deg]"
+        style={{ bottom: '45%', left: '18%' }}
+      />
+      <img 
+        src="/stickers/heart1.png" 
+        alt="" 
+        className="absolute max-w-[50px] opacity-15 transform rotate-[-25deg]"
+        style={{ top: '82%', right: '25%' }}
+      />
+      <img 
+        src="/stickers/star2.png" 
+        alt="" 
+        className="absolute max-w-[58px] opacity-18 transform rotate-[35deg]"
+        style={{ bottom: '58%', left: '25%' }}
       />
 
       <div className="max-w-3xl w-full text-center space-y-8 relative z-10">
